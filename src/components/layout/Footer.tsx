@@ -8,15 +8,15 @@ export function Footer() {
         </div>
         
         <nav className="flex items-center gap-4 text-black text-[14px] font-bold font-body uppercase tracking-wider">
-          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#">Work</a>
+          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#work">Work</a>
           <span>·</span>
-          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#">About</a>
+          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#about">About</a>
           <span>·</span>
-          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#">Skills</a>
+          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#skills">Skills</a>
           <span>·</span>
-          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#">Contact</a>
+          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#contact">Contact</a>
           <span>·</span>
-          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#">Resume</a>
+          <a className="hover:bg-neo-accent hover:text-white px-2 border-2 border-transparent hover:border-black transition-colors" href="#experience">Resume</a>
         </nav>
         
         <div className="text-black text-[12px] font-bold font-body uppercase tracking-wider bg-neo-muted px-2 py-1 border-2 border-black rotate-[1deg]">
