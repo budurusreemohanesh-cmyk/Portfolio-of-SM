@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import avatarImg from '../assets/images/avatar.jpg';
 
 export function About() {
   const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
@@ -203,8 +202,8 @@ export function About() {
 
           {/* Speech Bubble / Chat from Sree */}
           <div className="flex gap-4 items-center bg-neo-muted/10 border-4 border-black p-3.5 relative rotate-[-0.5deg]">
-            <div className="w-12 h-12 border-2 border-black rounded-full overflow-hidden bg-neo-secondary shrink-0 shadow-neo-sm">
-              <img src={avatarImg} alt="Sree portrait" className="w-full h-full object-cover" />
+            <div className="w-12 h-12 border-2 border-black rounded-full bg-neo-secondary shrink-0 shadow-neo-sm flex items-center justify-center font-display font-black text-black text-base select-none">
+              SM
             </div>
             <div className="flex-grow">
               <span className="block text-[10px] font-black text-black/50 uppercase tracking-widest">Sree Mohanesh:</span>
