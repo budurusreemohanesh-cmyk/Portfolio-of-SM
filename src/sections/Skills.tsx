@@ -67,17 +67,18 @@ export function Skills() {
               dragElastic={0.15}
               whileDrag={{ scale: 1.05, rotate: 0, zIndex: 50, boxShadow: "none" }}
               initial={{ opacity: 0, x: 0, y: 0, rotate: 0 }}
-              animate={{ 
+              whileInView={{ 
                 opacity: 1, 
                 x: skill.initialPos.x, 
                 y: skill.initialPos.y,
                 rotate: skill.rotation
               }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ 
-                duration: 1.5, 
-                delay: index * 0.05, 
+                duration: 0.6, 
+                delay: index * 0.015, 
                 type: "spring", 
-                bounce: 0.4 
+                bounce: 0.25 
               }}
               whileHover={{ scale: 1.05, rotate: 0, x: skill.initialPos.x + 2, y: skill.initialPos.y + 2 }}
             >
