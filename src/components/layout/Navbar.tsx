@@ -22,6 +22,16 @@ export function Navbar({ className }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsOpen(false);
+  };
+
   return (
     <>
       <header 
@@ -49,6 +59,7 @@ export function Navbar({ className }: NavbarProps) {
               key={item.label}
               className="nav-link font-body text-[14px]" 
               href={item.href}
+              onClick={(e) => handleNavClick(e, item.href)}
             >
               {item.label}
             </a>
@@ -68,6 +79,7 @@ export function Navbar({ className }: NavbarProps) {
           <a 
             className="px-4 py-2 bg-neo-accent text-white font-bold border-4 border-black shadow-neo-sm hover:translate-y-1 hover:shadow-none transition-all uppercase tracking-wider" 
             href="#contact"
+            onClick={(e) => handleNavClick(e, '#contact')}
           >
             Let's Talk
           </a>
@@ -94,7 +106,7 @@ export function Navbar({ className }: NavbarProps) {
           {NAV_ITEMS.map((item) => (
             <a 
               key={item.label}
-              onClick={() => setIsOpen(false)}
+              onClick={(e) => handleNavClick(e, item.href)}
               className="w-full py-3 px-4 border-4 border-black bg-white text-black font-display font-black text-xl uppercase tracking-wider shadow-neo-sm active:translate-y-0.5 active:shadow-none transition-all hover:bg-neo-secondary"
               href={item.href}
             >
@@ -115,7 +127,7 @@ export function Navbar({ className }: NavbarProps) {
             GitHub
           </a>
           <a 
-            onClick={() => setIsOpen(false)}
+            onClick={(e) => handleNavClick(e, '#contact')}
             className="w-full py-3 text-center bg-neo-accent text-white font-display font-black border-4 border-black shadow-neo-sm active:translate-y-0.5 active:shadow-none transition-all uppercase tracking-wider text-sm" 
             href="#contact"
           >
