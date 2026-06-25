@@ -136,9 +136,9 @@ export function About() {
       <div className="w-full lg:w-1/2 flex flex-col gap-12">
         <div className="flex flex-col gap-6 items-start">
           <SectionLabel className="rotate-[-2deg]">ABOUT ME</SectionLabel>
-          <h1 className="text-section-title text-black uppercase leading-tight bg-neo-muted border-4 border-black px-4 py-2 shadow-neo-sm inline-block">
+          <h2 className="text-section-title text-black uppercase leading-tight bg-neo-muted border-4 border-black px-4 py-2 shadow-neo-sm inline-block">
             I design systems that feel inevitable.
-          </h1>
+          </h2>
           <div className="flex flex-col gap-4 text-black font-body font-bold text-[18px]">
             <p>
               My approach to digital product design is rooted in architectural principles. I strip away the superfluous until only the essential structure remains, allowing functionality and aesthetics to emerge from the void. Every component must justify its existence.

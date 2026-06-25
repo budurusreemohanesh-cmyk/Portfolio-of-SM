@@ -248,7 +248,7 @@ export function Hero() {
           <div className="absolute inset-0 z-0 flex items-center justify-center">
             {/* Image Frame (Back) */}
             <div className="absolute w-[200px] h-[200px] sm:w-[240px] sm:h-[240px] bg-white border-8 border-black shadow-neo-md -rotate-6 translate-x-[15%] translate-y-[15%] sm:translate-x-[20%] sm:translate-y-[20%] z-0 overflow-hidden">
-              <img src={coverImg} alt="Cover" className="w-full h-full object-cover" />
+              <img src={coverImg} alt="Buduru Sree Mohanesh Profile Illustration" className="w-full h-full object-cover" />
             </div>
             
             {/* Yellow Board (Front) - Dynamic color, content, scale, rotation */}
