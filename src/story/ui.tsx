@@ -22,7 +22,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--ink)] text-[var(--paper)]"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--paper)] text-[var(--ink)]"
       exit={{ clipPath: 'inset(0 0 100% 0)' }}
       initial={{ clipPath: 'inset(0 0 0% 0)' }}
       transition={{ duration: 1.1, ease: EASE }}
@@ -32,15 +32,17 @@ export function Preloader({ onDone }: { onDone: () => void }) {
           <Emblem size={220} />
         </motion.div>
         <svg viewBox="0 0 200 200" className="absolute inset-0" aria-hidden>
+          <text x="97" y="130" textAnchor="middle" fontSize="92" fontStyle="italic" className="f-serif draw-s draw-c">S</text>
+          <text x="103" y="126" textAnchor="middle" fontSize="92" fontStyle="italic" className="f-serif draw-s draw-r">S</text>
           <text x="100" y="128" textAnchor="middle" fontSize="92" fontStyle="italic" className="f-serif draw-s">S</text>
         </svg>
       </div>
       <div className="absolute bottom-10 left-8 right-8 flex items-end justify-between">
-        <span className="t-label opacity-60">A story in eight chapters</span>
-        <span className="f-serif text-[clamp(3rem,8vw,6rem)] leading-none tabular-nums">{String(n).padStart(3, '0')}</span>
+        <span className="t-label opacity-60">A story in nine chapters</span>
+        <span className="f-serif text-[clamp(3rem,8vw,6rem)] leading-none tabular-nums [text-shadow:-3px_2px_0_var(--cyan),3px_-2px_0_var(--coral)]">{String(n).padStart(3, '0')}</span>
       </div>
       <div className="absolute bottom-6 left-8 right-8 h-px bg-[rgba(241,234,218,0.2)]">
-        <div className="h-full bg-[var(--paper)]" style={{ width: `${n}%` }} />
+        <div className="h-full bg-[var(--coral)]" style={{ width: `${n}%` }} />
       </div>
     </motion.div>
   );
@@ -104,7 +106,7 @@ export function Cursor() {
   const big = label !== null && label !== '';
   return (
     <motion.div
-      className="cursor pointer-events-none fixed left-0 top-0 z-[95] flex items-center justify-center rounded-full mix-blend-difference bg-[var(--paper)] text-[var(--ink)]"
+      className="cursor pointer-events-none fixed left-0 top-0 z-[95] flex items-center justify-center rounded-full mix-blend-difference bg-[var(--ink)] text-[var(--paper)]"
       style={{ x: sx, y: sy, translateX: '-50%', translateY: '-50%' }}
       animate={{ width: big ? 84 : label === '' ? 36 : 10, height: big ? 84 : label === '' ? 36 : 10 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
@@ -115,25 +117,24 @@ export function Cursor() {
 }
 
 /* ───────── Fixed chrome: nav, chapter tag, progress ───────── */
-export function Chrome({ chapter, onClassic }: { chapter: number; onClassic: () => void }) {
+export function Chrome({ chapter }: { chapter: number }) {
   const { scrollYProgress } = useScroll();
   const ch = CHAPTERS[chapter];
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-[80] flex items-start justify-between p-5 md:p-7 pointer-events-none mix-blend-difference text-[var(--paper)]">
+      <header className="fixed top-0 inset-x-0 z-[80] flex items-start justify-between p-5 md:p-7 pointer-events-none mix-blend-difference text-[var(--ink)]">
         <button className="pointer-events-auto flex items-center gap-3" onClick={() => goTo('title')} data-cursor="">
           <Emblem size={40} />
           <span className="f-serif italic text-lg leading-none hidden sm:block">Sree Mohanesh</span>
         </button>
         <nav className="pointer-events-auto flex border border-current t-label">
           {[['relics', 'Work'], ['journey', 'Story'], ['contact', 'Contact']].map(([id, l]) => (
-            <button key={id} className="px-3 py-2 md:px-4 hover:bg-[var(--paper)] hover:text-[var(--ink)] transition-colors" onClick={() => goTo(id)}>{l}</button>
+            <button key={id} className="px-3 py-2 md:px-4 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors" onClick={() => goTo(id)}>{l}</button>
           ))}
-          <button className="px-3 py-2 md:px-4 border-l border-current opacity-60 hover:opacity-100" onClick={onClassic}>Classic</button>
         </nav>
       </header>
 
-      <div className="fixed bottom-5 left-5 md:bottom-7 md:left-7 z-[80] hidden md:block mix-blend-difference text-[var(--paper)] pointer-events-none overflow-hidden">
+      <div className="fixed bottom-5 left-5 md:bottom-7 md:left-7 z-[80] hidden md:block border border-[var(--ink)] bg-[#0e0d0c] px-2.5 py-1.5 text-[var(--ink)] shadow-[3px_3px_0_var(--coral)] pointer-events-none overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={chapter}
@@ -147,7 +148,7 @@ export function Chrome({ chapter, onClassic }: { chapter: number; onClassic: () 
       </div>
 
       <div className="fixed right-3 top-1/2 -translate-y-1/2 z-[80] h-32 w-px bg-[rgba(241,234,218,0.25)] mix-blend-difference hidden md:block">
-        <motion.div className="w-full h-full bg-[var(--paper)] origin-top" style={{ scaleY: scrollYProgress }} />
+        <motion.div className="w-full h-full bg-[var(--ink)] origin-top" style={{ scaleY: scrollYProgress }} />
       </div>
     </>
   );

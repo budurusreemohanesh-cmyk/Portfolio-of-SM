@@ -3,9 +3,9 @@ import type { CSSProperties } from 'react';
 
 /** Mount once: hatch patterns referenced as url(#h-*) by every illustration. */
 export function HatchDefs() {
-  const line = (id: string, gap: number, w: number, rot: number, color = '#12100e') => (
+  const line = (id: string, gap: number, w: number, rot: number, color = 'var(--ink)') => (
     <pattern id={id} width={gap} height={gap} patternUnits="userSpaceOnUse" patternTransform={`rotate(${rot})`}>
-      <line x1="0" y1="0" x2="0" y2={gap} stroke={color} strokeWidth={w} />
+      <line x1="0" y1="0" x2="0" y2={gap} style={{ stroke: color }} strokeWidth={w} />
     </pattern>
   );
   return (
@@ -16,7 +16,9 @@ export function HatchDefs() {
         {line('h-dense', 3.2, 1.2, 35)}
         {line('h-vert', 4, 1.4, 0)}
         {line('h-paper', 6, 1, -30, '#f1eada')}
-        {line('h-coral', 5, 1.4, 35, '#ff6b6b')}
+        {line('h-coral', 5, 1.4, 35, '#e8322b')}
+        {line('h-mag', 8, 1.3, 35, '#e8322b')}
+        {line('h-cyan', 7, 1, -35, '#19c6ff')}
       </defs>
     </svg>
   );
@@ -48,9 +50,9 @@ export function Hill({ layer, fill, className, style }: { layer: keyof typeof HI
   const d = HILLS[layer];
   return (
     <svg viewBox="0 0 1600 400" preserveAspectRatio="none" className={className} style={style} aria-hidden>
-      <path d={d} fill="#f1eada" />
+      <path d={d} fill="var(--paper)" />
       <path d={d} fill={fill} />
-      <path d={d} fill="none" stroke="#12100e" strokeWidth="2" />
+      <path d={d} fill="none" stroke="var(--ink)" strokeWidth="2" />
     </svg>
   );
 }
@@ -71,15 +73,15 @@ export function Clouds({ className, style }: { className?: string; style?: CSSPr
       {PUFF_ROWS.map((row, ri) => (
         <g key={ri}>
           {/* outline pass then fill pass → only the merged silhouette keeps an edge */}
-          {row.map(([x, y, r], i) => <circle key={`o${i}`} cx={x} cy={y} r={r + 2.5} fill="#12100e" />)}
-          {row.map(([x, y, r], i) => <circle key={`f${i}`} cx={x} cy={y} r={r} fill="#f1eada" />)}
+          {row.map(([x, y, r], i) => <circle key={`o${i}`} cx={x} cy={y} r={r + 2.5} fill="var(--ink)" />)}
+          {row.map(([x, y, r], i) => <circle key={`f${i}`} cx={x} cy={y} r={r} fill="var(--paper)" />)}
           {row.map(([x, y, r], i) => <circle key={`s${i}`} cx={x + r * 0.12} cy={y + r * 0.3} r={r * 0.62} fill={ri ? 'url(#h-light)' : 'url(#h-mid)'} opacity="0.55" />)}
           {row.map(([x, y, r], i) => (
-            <path key={`c${i}`} d={`M${x - r * 0.62},${y - r * 0.05} a${r * 0.7},${r * 0.7} 0 0,1 ${r * 0.9},${-r * 0.42}`} fill="none" stroke="#12100e" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
+            <path key={`c${i}`} d={`M${x - r * 0.62},${y - r * 0.05} a${r * 0.7},${r * 0.7} 0 0,1 ${r * 0.9},${-r * 0.42}`} fill="none" stroke="var(--ink)" strokeWidth="1.6" strokeLinecap="round" opacity="0.6" />
           ))}
         </g>
       ))}
-      <rect x="0" y="232" width="1600" height="40" fill="#f1eada" />
+      <rect x="0" y="232" width="1600" height="40" fill="var(--paper)" />
     </svg>
   );
 }
@@ -90,13 +92,31 @@ export function Disc({ className, style }: { className?: string; style?: CSSProp
     <svg viewBox="-100 -100 600 600" className={className} style={style} aria-hidden>
       {/* engraved sunburst: alternating long / short rays */}
       {Array.from({ length: 72 }, (_, i) => (
-        <line key={i} x1="200" y1={i % 2 ? -40 : -90} x2="200" y2="0" stroke="#12100e" strokeWidth={i % 2 ? 0.8 : 1.4} opacity={i % 2 ? 0.35 : 0.6} transform={`rotate(${i * 5} 200 200)`} />
+        <line key={i} x1="200" y1={i % 2 ? -40 : -90} x2="200" y2="0" stroke="var(--ink)" strokeWidth={i % 2 ? 0.8 : 1.4} opacity={i % 2 ? 0.35 : 0.6} transform={`rotate(${i * 5} 200 200)`} />
       ))}
-      <circle cx="200" cy="200" r="206" fill="none" stroke="#12100e" strokeWidth="1" opacity="0.5" />
-      <circle cx="200" cy="200" r="190" fill="#f1eada" />
-      <circle cx="200" cy="200" r="190" fill="url(#h-dense)" />
-      <circle cx="200" cy="200" r="190" fill="none" stroke="#12100e" strokeWidth="2.5" />
-      <circle cx="200" cy="200" r="150" fill="none" stroke="#f1eada" strokeWidth="1" opacity="0.5" />
+      <defs>
+        <pattern id="sun-dots-s" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="1.3" fill="#2b0f0c" /></pattern>
+        <pattern id="sun-dots-l" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="2.6" fill="#2b0f0c" /></pattern>
+        <pattern id="sun-halo" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="5.5" cy="5.5" r="1.8" fill="#e8322b" /></pattern>
+        <clipPath id="sun-clip"><circle cx="200" cy="200" r="190" /></clipPath>
+      </defs>
+      {/* printed halo: a ring of magenta dots instead of a glow */}
+      <circle cx="200" cy="200" r="246" fill="none" stroke="url(#sun-halo)" strokeWidth="34" opacity="0.6" />
+      <circle cx="200" cy="200" r="206" fill="none" stroke="var(--ink)" strokeWidth="1" opacity="0.5" />
+      {/* misprinted plates */}
+      <circle cx="191" cy="205" r="190" fill="none" stroke="#19c6ff" strokeWidth="5" opacity="0.8" />
+      {/* three flat ink bands, then a halftone that steps heavier toward the horizon */}
+      <g clipPath="url(#sun-clip)">
+        <rect x="0" y="0" width="400" height="150" fill="#ffd23f" />
+        <rect x="0" y="150" width="400" height="92" fill="#e8322b" />
+        <rect x="0" y="242" width="400" height="160" fill="#9c1b15" />
+        <rect x="0" y="196" width="400" height="46" fill="url(#sun-dots-s)" />
+        <rect x="0" y="242" width="400" height="160" fill="url(#sun-dots-l)" opacity="0.8" />
+      </g>
+      <g clipPath="url(#sun-clip)" fill="#2b0f0c">
+        {[262, 292, 318, 340, 358, 372].map((y, i) => <rect key={y} x="0" y={y} width="400" height={4 + i * 1.6} />)}
+      </g>
+      <circle cx="200" cy="200" r="190" fill="none" stroke="var(--ink)" strokeWidth="2.5" />
     </svg>
   );
 }
@@ -122,17 +142,27 @@ export function Column({ className, style, h = 420 }: { className?: string; styl
   const flutes = Array.from({ length: 9 }, (_, i) => 34 + i * 16.5);
   return (
     <svg viewBox={`0 0 240 ${h}`} className={className} style={style} aria-hidden preserveAspectRatio="xMidYMax meet">
-      <rect x="10" y="0" width="220" height="26" fill="#f1eada" stroke="#12100e" strokeWidth="2" />
+      <rect x="10" y="0" width="220" height="26" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
       <rect x="10" y="0" width="220" height="26" fill="url(#h-light)" />
-      <path d="M22,26 L218,26 L204,48 L36,48Z" fill="#f1eada" stroke="#12100e" strokeWidth="2" />
-      <rect x="30" y="48" width="180" height={h - 80} fill="#f1eada" stroke="#12100e" strokeWidth="2" />
+      <path d="M22,26 L218,26 L204,48 L36,48Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
+      <rect x="30" y="48" width="180" height={h - 80} fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
       {flutes.map((x) => (
-        <line key={x} x1={x} y1="52" x2={x} y2={h - 36} stroke="#12100e" strokeWidth="1.2" />
+        <line key={x} x1={x} y1="52" x2={x} y2={h - 36} stroke="var(--ink)" strokeWidth="1.2" />
       ))}
       <rect x="150" y="48" width="60" height={h - 80} fill="url(#h-mid)" />
-      <rect x="0" y={h - 32} width="240" height="32" fill="#f1eada" stroke="#12100e" strokeWidth="2" />
+      <rect x="0" y={h - 32} width="240" height="32" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
       <rect x="0" y={h - 32} width="240" height="32" fill="url(#h-light)" />
     </svg>
+  );
+}
+
+/** Comic backdrop, printed flat: spot colours, speed lines, stepped halftone, misprinted halo, glitch bands. */
+export type Tone = 'dawn' | 'lemon' | 'sky' | 'lilac' | 'sunset' | 'night' | 'violet';
+export function Backdrop({ tone }: { tone: Tone }) {
+  return (
+    <div className={`sv-bg sv-${tone}`} aria-hidden>
+      <i className="sv-lines" /><i className="sv-dots sv-d1" /><i className="sv-dots sv-d2" /><i className="sv-dots sv-d3" /><i className="sv-ring" /><i className="sv-glitch" />
+    </div>
   );
 }
 
@@ -145,13 +175,8 @@ const SHIRT_SH = '#465f77';
 const INK = '#12100e';
 const PAPER = '#f1eada';
 const GOLD = '#d9a441';
-const CYAN = '#00d4ff';
-const MAGENTA = '#ff2bd6';
-// [x, y, r, colour(0 ink / 1 cyan)] — hand-placed spray paint flecks
-const SPLATTER = [
-  [34, 40, 5, 0], [44, 52, 2, 0], [26, 60, 3, 1], [262, 36, 6, 1], [276, 54, 2.5, 0], [250, 22, 2, 0],
-  [20, 210, 4, 0], [36, 226, 2, 1], [282, 196, 5, 0], [268, 216, 2.5, 1], [60, 20, 2, 1], [240, 250, 3, 0],
-];
+const CYAN = '#19c6ff';
+const MAGENTA = '#e8322b';
 
 export function Portrait({ className }: { className?: string }) {
   return (
@@ -159,11 +184,6 @@ export function Portrait({ className }: { className?: string }) {
       <defs>
         <clipPath id="eye-l"><path d="M117,147 C122,140 136,139 143,146 C138,153 123,154 117,147Z" /></clipPath>
         <clipPath id="eye-r"><path d="M183,147 C178,140 164,139 157,146 C162,153 177,154 183,147Z" /></clipPath>
-        <linearGradient id="sv-bg" x1="0" y1="0" x2="0.3" y2="1">
-          <stop offset="0" stopColor={MAGENTA} />
-          <stop offset="0.55" stopColor="#ff6b6b" />
-          <stop offset="1" stopColor="#ffb84d" />
-        </linearGradient>
         <pattern id="dots-ink" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="3.5" cy="3.5" r="1.7" fill={INK} /></pattern>
         <pattern id="dots-mag" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.25" cy="2.25" r="1.05" fill={MAGENTA} /></pattern>
         <pattern id="dots-cyan" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="2.25" cy="2.25" r="1.1" fill={CYAN} /></pattern>
@@ -269,16 +289,16 @@ export function Portrait({ className }: { className?: string }) {
         </g>
       </defs>
 
-      {/* comic background: gradient, halftone, speed burst, spray splatter */}
-      <rect x="-60" y="-60" width="420" height="480" fill="url(#sv-bg)" />
+      {/* comic background: flat spot colours, halftone, speed burst */}
+      <rect x="-60" y="-60" width="420" height="480" fill="#e8322b" />
+      <path d="M-60,250 L360,190 L360,420 L-60,420Z" fill="#b8231d" />
       <rect x="-60" y="-60" width="420" height="480" fill="url(#dots-ink)" opacity="0.18" />
       {Array.from({ length: 40 }, (_, i) => (
         <line key={i} x1="150" y1={i % 2 ? 10 : 24} x2="150" y2="-140" stroke={INK} strokeWidth={i % 3 ? 2 : 5} opacity="0.32" transform={`rotate(${i * 9} 150 140)`} />
       ))}
       <circle cx="146" cy="136" r="100" fill="none" stroke={CYAN} strokeWidth="10" opacity="0.9" />
-      <circle cx="150" cy="140" r="100" fill="#ffe14d" stroke={INK} strokeWidth="3" />
+      <circle cx="150" cy="140" r="100" fill="#ffd23f" stroke={INK} strokeWidth="3" />
       <circle cx="150" cy="140" r="100" fill="url(#dots-mag)" opacity="0.35" />
-      {SPLATTER.map(([x, y, r, c], i) => <circle key={i} cx={x} cy={y} r={r} fill={c === 1 ? CYAN : INK} opacity={c === 1 ? 0.9 : 0.75} />)}
 
       {/* print misregistration: cyan + magenta plates offset under the key plate */}
       <use href="#sree-char" filter="url(#solid-cyan)" className="sv-c" />
@@ -288,6 +308,70 @@ export function Portrait({ className }: { className?: string }) {
       {/* glitch slices that flicker on a beat */}
       <rect className="sv-slice" x="0" y="118" width="300" height="7" fill={CYAN} style={{ mixBlendMode: 'multiply' }} />
       <rect className="sv-slice sv-slice-2" x="0" y="214" width="300" height="4" fill={MAGENTA} style={{ mixBlendMode: 'multiply' }} />
+    </svg>
+  );
+}
+
+/** Hand-drawn spot illustrations for the hobby cards (cream line, hatch shading, flat spot colours). */
+export type HobbyKind = 'ride' | 'content' | 'explore';
+export function HobbyArt({ kind, className }: { kind: HobbyKind; className?: string }) {
+  const L = { stroke: 'var(--ink)', strokeWidth: 2.4, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  return (
+    <svg viewBox="0 0 240 140" className={className} aria-hidden>
+      {kind === 'ride' && (
+        <g>
+          {[64, 78, 92].map((y, i) => <line key={y} x1={8 + i * 6} y1={y} x2={34 + i * 4} y2={y} {...L} strokeWidth={2} opacity={0.6} />)}
+          <line x1="0" y1="122" x2="240" y2="122" {...L} />
+          <rect x="0" y="123" width="240" height="17" fill="url(#h-light)" opacity="0.5" />
+          {[62, 180].map((cx) => (
+            <g key={cx}>
+              <circle cx={cx} cy="98" r="23" fill="#141210" {...L} strokeWidth={6} />
+              <circle cx={cx} cy="98" r="13" fill="none" {...L} strokeWidth={1.4} />
+              {[0, 45, 90, 135].map((a) => <line key={a} x1={cx - 13} y1="98" x2={cx + 13} y2="98" {...L} strokeWidth={1} transform={`rotate(${a} ${cx} 98)`} />)}
+              <circle cx={cx} cy="98" r="3.5" fill="var(--ink)" />
+            </g>
+          ))}
+          <path d="M62,98 L104,92 L120,104 L96,104Z" fill="none" {...L} />
+          <path d="M98,76 L138,76 L140,104 L100,104Z" fill="url(#h-mid)" {...L} />
+          <path d="M96,104 L52,100" {...L} strokeWidth={5} stroke="#19c6ff" />
+          <path d="M44,74 L84,66 L114,66 L112,74 L84,76Z" fill="var(--ink)" {...L} />
+          <path d="M110,66 Q122,48 152,54 L156,70 L114,74Z" fill="#e8322b" {...L} />
+          <path d="M152,54 L180,98" {...L} strokeWidth={4.5} />
+          <path d="M146,46 L160,40 M160,40 L166,42" {...L} strokeWidth={3.5} />
+          <circle cx="164" cy="62" r="7" fill="#ffd23f" {...L} />
+          <path d="M158,82 Q176,70 196,84" fill="none" {...L} />
+        </g>
+      )}
+      {kind === 'content' && (
+        <g>
+          <rect x="34" y="30" width="66" height="96" rx="6" fill="url(#h-light)" {...L} transform="rotate(-10 67 78)" />
+          <rect x="52" y="22" width="66" height="96" rx="6" fill="#141210" {...L} transform="rotate(-4 85 70)" />
+          <rect x="92" y="14" width="66" height="112" rx="9" fill="#141210" {...L} />
+          <rect x="99" y="24" width="52" height="80" fill="#e8322b" {...L} strokeWidth={1.6} />
+          <circle cx="125" cy="62" r="16" fill="#ffd23f" {...L} />
+          <path d="M120,54 L133,62 L120,70Z" fill="#12100e" />
+          <circle cx="106" cy="31" r="3" fill="#ffd23f" />
+          <line x1="116" y1="115" x2="134" y2="115" {...L} />
+          <circle cx="196" cy="52" r="26" fill="none" {...L} strokeWidth={6} stroke="#ffd23f" />
+          <circle cx="196" cy="52" r="26" fill="none" {...L} strokeWidth={1.4} />
+          <path d="M196,78 L196,104 M196,104 L178,128 M196,104 L214,128 M196,104 L196,128" {...L} />
+          <path d="M10,112 L24,96 L36,104 L54,82" fill="none" {...L} stroke="#19c6ff" strokeWidth={3} />
+          <path d="M46,82 L54,82 L54,90" fill="none" {...L} stroke="#19c6ff" strokeWidth={3} />
+        </g>
+      )}
+      {kind === 'explore' && (
+        <g>
+          <circle cx="58" cy="34" r="14" fill="#ffd23f" {...L} />
+          <path d="M0,118 L56,52 L92,92 L138,34 L196,100 L240,72 L240,140 L0,140Z" fill="url(#h-mid)" {...L} />
+          <path d="M56,52 L66,64 L58,62 L50,68Z M138,34 L150,48 L140,46 L130,52Z" fill="var(--ink)" />
+          <path d="M96,140 C110,118 150,116 140,100 C132,88 112,94 118,82" fill="#141210" {...L} strokeWidth={14} stroke="var(--ink)" />
+          <path d="M96,140 C110,118 150,116 140,100 C132,88 112,94 118,82" fill="none" stroke="#141210" strokeWidth={9} strokeLinecap="round" />
+          <path d="M96,140 C110,118 150,116 140,100 C132,88 112,94 118,82" fill="none" stroke="#ffd23f" strokeWidth={1.6} strokeDasharray="5 6" />
+          <path d="M186,58 C172,58 166,46 166,38 A20,20 0 0 1 206,38 C206,46 200,58 186,58Z" transform="translate(0 4)" fill="#e8322b" {...L} />
+          <circle cx="186" cy="40" r="6" fill="#141210" {...L} strokeWidth={1.6} />
+          <ellipse cx="186" cy="66" rx="10" ry="3" fill="none" {...L} strokeWidth={1.4} />
+        </g>
+      )}
     </svg>
   );
 }

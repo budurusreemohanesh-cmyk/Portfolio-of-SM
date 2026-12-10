@@ -4,11 +4,15 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 
 .story {
-  --ink: #12100e;
-  --ink-2: #2a2621;
-  --paper: #f1eada;
-  --paper-2: #e6dcc6;
-  --coral: #ff6b6b;
+  /* dark premium theme: --paper is the page, --ink is what's printed on it */
+  --ink: #f1eada;
+  --ink-2: #cfc6b4;
+  --paper: #0e0d0c;
+  --paper-2: #181614;
+  --coral: #e8322b;
+  --cyan: #19c6ff;
+  --magenta: #e8322b;
+  --sun: #ffd23f;
   --serif: 'Fraunces', 'Times New Roman', serif;
   --sans: 'Inter', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -31,8 +35,16 @@ html:has(.story) { scrollbar-width: none; }
 .t-label { font: 600 11px/1.5 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; }
 
 /* preloader monogram: ink draws, then fills */
-.draw-s { fill: transparent; stroke: var(--paper); stroke-width: 1.2; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw-s 1.9s ease-in-out forwards; }
-@keyframes draw-s { 75% { stroke-dashoffset: 0; fill: transparent; } 100% { stroke-dashoffset: 0; fill: var(--paper); } }
+.draw-s { fill: transparent; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw-s 1.9s ease-in-out forwards; }
+.draw-c { stroke: var(--cyan); animation-name: draw-c; }
+.draw-r { stroke: var(--coral); animation-name: draw-r; }
+@keyframes draw-c { 75% { stroke-dashoffset: 0; fill: transparent; } 100% { stroke-dashoffset: 0; fill: var(--cyan); } }
+@keyframes draw-r { 75% { stroke-dashoffset: 0; fill: transparent; } 100% { stroke-dashoffset: 0; fill: var(--coral); } }
+/* toolkit cards: a hard-edged halftone corner, like a screen-printed tint */
+.tk-card::after { content: ''; position: absolute; top: 0; right: 0; width: 48%; height: 75%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, rgba(232, 50, 43, 0.5) 0 30%, transparent 33%) 0 0 / 9px 9px;
+  clip-path: polygon(35% 0, 100% 0, 100% 100%); }
+@keyframes draw-s { 75% { stroke-dashoffset: 0; fill: transparent; } 100% { stroke-dashoffset: 0; fill: var(--ink); } }
 
 /* paper grain over everything */
 .grain {
@@ -47,12 +59,12 @@ html:has(.story) { scrollbar-width: none; }
 
 /* comic caption box */
 .caption {
-  background: var(--paper); color: var(--ink);
-  border: 1.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+  background: var(--sun); color: #12100e;
+  border: 1.5px solid #12100e; box-shadow: -3px -3px 0 var(--cyan), 4px 4px 0 var(--magenta);
   padding: 12px 16px; max-width: 380px;
   font: 600 12px/1.55 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
 }
-.caption b { color: var(--coral); font-weight: 700; }
+.caption b { color: #b8231d; font-weight: 700; }
 
 /* halftone backdrop (portrait panel) */
 .halftone {
@@ -65,12 +77,12 @@ html:has(.story) { scrollbar-width: none; }
 
 .panel {
   border: 2px solid var(--ink); background: var(--paper);
-  box-shadow: 6px 6px 0 var(--ink); overflow: hidden; position: relative;
+  box-shadow: -5px -4px 0 var(--cyan), 6px 6px 0 var(--magenta); overflow: hidden; position: relative;
 }
 
-.outline-text { -webkit-text-stroke: 1.5px var(--ink); color: transparent; }
+.outline-text { -webkit-text-stroke: 1.5px var(--ink); color: transparent; text-shadow: 0.05em 0.04em 0 rgba(232, 50, 43, 0.55); }
 .fill-text {
-  background: linear-gradient(90deg, var(--ink) 50%, rgba(18, 16, 14, 0.14) 50%);
+  background: linear-gradient(90deg, var(--ink) 50%, rgba(241, 234, 218, 0.14) 50%);
   background-size: 200% 100%; background-position: 100% 0;
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -80,13 +92,13 @@ html:has(.story) { scrollbar-width: none; }
 
 .field {
   width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(241, 234, 218, 0.3);
-  color: var(--paper); padding: 14px 0; font: 400 18px/1.4 var(--sans); outline: none; transition: border-color .3s;
+  color: var(--ink); padding: 14px 0; font: 400 18px/1.4 var(--sans); outline: none; transition: border-color .3s;
 }
 .field::placeholder { color: rgba(241, 234, 218, 0.35); }
 .field:focus { border-color: var(--coral); }
 
 @media (hover: none) { .cursor { display: none; } }
-@media (max-width: 767px), (prefers-reduced-motion: reduce) { .fill-text { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .fill-text { background-position: 0 0; } }
 /* comic misprint: offset colour plates that jolt on a beat, plus flickering glitch slices */
 .sv-c { transform: translate(-4px, 2px); mix-blend-mode: multiply; animation: sv-c 3.2s steps(1) infinite; }
 .sv-m { transform: translate(4px, -1px); mix-blend-mode: multiply; animation: sv-m 3.2s steps(1) infinite; }
@@ -95,6 +107,91 @@ html:has(.story) { scrollbar-width: none; }
 .sv-slice { opacity: 0; animation: sv-slice 3.2s steps(1) infinite; }
 .sv-slice-2 { animation-delay: 0.12s; }
 @keyframes sv-slice { 88% { opacity: 0.85; } 94% { opacity: 0; } }
-.fig { filter: drop-shadow(-4px 1px 0 rgba(0, 212, 255, 0.55)) drop-shadow(4px -1px 0 rgba(255, 43, 214, 0.55)); }
+.fig { filter: drop-shadow(-4px 1px 0 rgba(25, 198, 255, 0.55)) drop-shadow(4px -1px 0 rgba(232, 50, 43, 0.55)); }
 
-@media (prefers-reduced-motion: reduce) { .grain, .sv-c, .sv-m, .sv-slice { animation: none; } }
+
+/* ───────── comic misprint, site-wide ───────── */
+/* big headings: cyan + magenta plates under the ink, jolting on the same 3.2s beat as the portrait */
+.story :is(h1, h2):not(:has(.fill-text)) {
+  text-shadow: -0.025em 0.015em 0 var(--cyan), 0.025em -0.01em 0 var(--magenta);
+  animation: sv-text 3.2s steps(1) infinite;
+}
+@keyframes sv-text {
+  88% { text-shadow: -0.06em 0.01em 0 var(--cyan), 0.055em -0.025em 0 var(--magenta); }
+  92% { text-shadow: -0.01em 0.04em 0 var(--cyan), 0.01em 0.01em 0 var(--magenta); }
+  95% { text-shadow: -0.025em 0.015em 0 var(--cyan), 0.025em -0.01em 0 var(--magenta); }
+}
+/* motto: ink fill keeps its scroll scrub, the plates sit on a copy behind it */
+.story .fill-text { position: relative; }
+.story .fill-text::before {
+  content: attr(data-text); position: absolute; inset: 0; z-index: -1;
+  color: transparent; text-shadow: -0.03em 0.02em 0 var(--cyan), 0.03em -0.015em 0 var(--magenta);
+}
+
+/* panels + buttons: hover jolts the plates */
+/* Hold-to-build phone screen: flat night ink + fine halftone */
+.phone-screen {
+  background: radial-gradient(circle, rgba(232, 50, 43, 0.2) 0 30%, transparent 34%) 0 0 / 7px 7px, #141210;
+}
+.panel:hover { box-shadow: -9px -3px 0 var(--cyan), 9px 7px 0 var(--magenta); }
+.sv-btn { box-shadow: -3px 2px 0 var(--cyan), 3px -2px 0 var(--magenta); transition: box-shadow .15s steps(2), transform .3s; }
+.sv-btn:hover { box-shadow: -7px 3px 0 var(--cyan), 7px -4px 0 var(--magenta); }
+
+/* ───────── comic backdrops (Backdrop component) ───────── */
+.sv-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--w2); }
+.sv-bg > i { position: absolute; inset: 0; }
+/* one flat, hand-angled colour block — printed as a second spot colour, no blends */
+.sv-bg::before { content: ''; position: absolute; inset: 0; background: var(--w3); clip-path: polygon(0 80%, 100% 61%, 100% 100%, 0 100%); }
+/* speed lines burst out from a crisp circle behind the content */
+.sv-lines {
+  background: repeating-conic-gradient(from 0deg at 50% 40%, var(--line) 0 0.8deg, transparent 0.8deg 5.5deg);
+  -webkit-mask: radial-gradient(circle at 50% 40%, transparent 0 27%, #000 27%); mask: radial-gradient(circle at 50% 40%, transparent 0 27%, #000 27%);
+}
+/* Ben-Day screen that steps down in dot size in hard bands (like real print), with an offset second plate */
+.sv-dots {
+  background: radial-gradient(circle, var(--dot) 0 var(--r), transparent calc(var(--r) + 3%)) 0 0 / 12px 12px,
+              radial-gradient(circle, var(--dot2) 0 calc(var(--r) - 8%), transparent calc(var(--r) - 5%)) 3px 4px / 12px 12px;
+}
+.sv-d1 { --r: 40%; -webkit-mask: linear-gradient(155deg, #000 0 13%, transparent 13%), linear-gradient(335deg, #000 0 9%, transparent 9%);
+  mask: linear-gradient(155deg, #000 0 13%, transparent 13%), linear-gradient(335deg, #000 0 9%, transparent 9%); }
+.sv-d2 { --r: 28%; -webkit-mask: linear-gradient(155deg, transparent 13%, #000 13% 22%, transparent 22%), linear-gradient(335deg, transparent 9%, #000 9% 16%, transparent 16%);
+  mask: linear-gradient(155deg, transparent 13%, #000 13% 22%, transparent 22%), linear-gradient(335deg, transparent 9%, #000 9% 16%, transparent 16%); }
+.sv-d3 { --r: 17%; -webkit-mask: linear-gradient(155deg, transparent 22%, #000 22% 31%, transparent 31%), linear-gradient(335deg, transparent 16%, #000 16% 23%, transparent 23%);
+  mask: linear-gradient(155deg, transparent 22%, #000 22% 31%, transparent 31%), linear-gradient(335deg, transparent 16%, #000 16% 23%, transparent 23%); }
+/* misregistered halo ring peeking from a corner */
+.sv-bg > .sv-ring {
+  inset: auto; left: -18vmax; bottom: -22vmax; width: 52vmax; aspect-ratio: 1; border-radius: 50%;
+  border: 3px solid var(--ringc); box-shadow: -14px 9px 0 -1px var(--cyan), 14px -8px 0 -1px var(--magenta); opacity: 0.55;
+}
+/* glitch bands flicker on the same beat as the portrait */
+.sv-glitch {
+  background: linear-gradient(transparent 21%, var(--cyan) 21% 22.4%, transparent 22.4% 63%, var(--magenta) 63% 63.7%, transparent 63.7% 84%, var(--cyan) 84% 84.5%, transparent 84.5%);
+  mix-blend-mode: var(--blend); opacity: 0; animation: sv-band 3.2s steps(1) infinite;
+}
+@keyframes sv-band { 88% { opacity: 0.7; transform: translateX(-3%); } 91% { transform: translateX(4%); } 94% { opacity: 0; transform: none; } }
+
+/* palettes — Brooklyn red: warm black page, one flat spot-colour block per chapter */
+.sv-dawn   { --w2: #0e0d0c; --w3: #2b0f0c; }
+.sv-lemon  { --w2: #100e0c; --w3: #241d12; }
+.sv-sky    { --w2: #0e0d0c; --w3: #0d1a21; }
+.sv-lilac  { --w2: #110f0d; --w3: #2b0f0c; }
+.sv-sunset { --w2: #c4241e; --w3: #9c1b15; }
+.sv-night  { --w2: #0e0d0c; --w3: #1a1714; }
+.sv-violet { --w2: #0f0d0c; --w3: #0d1a21; }
+.sv-dawn, .sv-lemon, .sv-sky, .sv-lilac, .sv-night, .sv-violet {
+  --line: rgba(241, 234, 218, 0.05); --dot: rgba(232, 50, 43, 0.38); --dot2: rgba(25, 198, 255, 0.22);
+  --ringc: #e8322b; --blend: screen;
+}
+.sv-sunset { --line: rgba(14, 13, 12, 0.2); --dot: rgba(14, 13, 12, 0.32); --dot2: rgba(255, 210, 63, 0.32); --ringc: #19c6ff; --blend: multiply; }
+.sv-lemon { --dot2: rgba(255, 210, 63, 0.26); }
+.sv-sky, .sv-violet { --dot: rgba(25, 198, 255, 0.3); --dot2: rgba(232, 50, 43, 0.22); --ringc: #19c6ff; }
+
+/* vary the composition per chapter so no two backdrops repeat */
+.sv-lemon > .sv-ring, .sv-sunset > .sv-ring { left: auto; right: -20vmax; bottom: auto; top: -26vmax; }
+.sv-sky > .sv-ring { left: auto; right: -24vmax; bottom: -20vmax; }
+.sv-lilac > .sv-ring { bottom: auto; top: -24vmax; }
+
+@media (prefers-reduced-motion: reduce) { .grain, .sv-c, .sv-m, .sv-slice, .sv-glitch, .story :is(h1, h2) { animation: none; } }
+
+/* hobby spot art: misregistered cyan / red plates behind the cream key line */
+.hobby-art { filter: drop-shadow(-3px 2px 0 rgba(25, 198, 255, 0.85)) drop-shadow(3px -2px 0 rgba(232, 50, 43, 0.85)); }

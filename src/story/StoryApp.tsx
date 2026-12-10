@@ -10,12 +10,12 @@ import { CHAPTERS, scroller } from './content';
 import { Chrome, Cursor, Preloader } from './ui';
 import { BlankScreen, Title } from './scenes/Prologue';
 import { HoldToBuild, Relics } from './scenes/Work';
-import { Contact, Journey, Motto, Toolkit } from './scenes/Epilogue';
+import { Contact, Hobbies, Journey, Motto, Toolkit } from './scenes/Epilogue';
 import './story.css';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-export default function StoryApp({ onClassic }: { onClassic: () => void }) {
+export default function StoryApp() {
   const [ready, setReady] = useState(false);
   const [chapter, setChapter] = useState(0);
   const done = useCallback(() => setReady(true), []);
@@ -39,12 +39,14 @@ export default function StoryApp({ onClassic }: { onClassic: () => void }) {
     ScrollTrigger.refresh();
   }, [ready]);
 
-  // Created after the scenes' pins (parent effects run last), so positions include pin spacing.
+  // Current chapter = the last section whose top has passed 55% of the viewport. Derived from scroll position
+  // (not toggle order) so pinned sections, which outlast their own height, and big jumps both stay correct.
   useGSAP(() => {
-    CHAPTERS.forEach((c, i) => ScrollTrigger.create({
-      trigger: `#${c.id}`, start: 'top 55%', end: 'bottom 55%',
-      onToggle: (s) => { if (s.isActive) setChapter(i); },
-    }));
+    const marks: ScrollTrigger[] = [];
+    CHAPTERS.forEach((c) => marks.push(ScrollTrigger.create({
+      trigger: `#${c.id}`, start: 'top 55%', end: 'max', refreshPriority: -1, // measure after every pin (the Title pin is made later, on ready)
+      onToggle: (s) => setChapter(Math.max(0, marks.filter((m) => m.start <= s.scroll()).length - 1)),
+    })));
   });
 
   return (
@@ -53,7 +55,7 @@ export default function StoryApp({ onClassic }: { onClassic: () => void }) {
       <AnimatePresence>{!ready && <Preloader onDone={done} />}</AnimatePresence>
       <Cursor />
       <div className="grain" aria-hidden />
-      <Chrome chapter={chapter} onClassic={onClassic} />
+      <Chrome chapter={chapter} />
 
       <main>
         <Title ready={ready} />
@@ -62,11 +64,12 @@ export default function StoryApp({ onClassic }: { onClassic: () => void }) {
         <HoldToBuild />
         <Journey />
         <Toolkit />
+        <Hobbies />
         <Motto />
-        <Contact onClassic={onClassic} />
+        <Contact />
       </main>
 
-      <Toaster position="bottom-right" toastOptions={{ style: { background: '#f1eada', color: '#12100e', border: '2px solid #12100e', borderRadius: 0, fontFamily: 'Inter' } }} />
+      <Toaster position="bottom-right" toastOptions={{ style: { background: '#181614', color: '#f1eada', border: '2px solid #e8322b', borderRadius: 0, fontFamily: 'Inter' } }} />
     </div>
   );
 }

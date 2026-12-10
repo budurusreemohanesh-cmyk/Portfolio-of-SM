@@ -2,18 +2,20 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import StoryApp from '@/story/StoryApp';
 
 const ClassicApp = lazy(() => import('./ClassicApp'));
-const isClassic = () => window.location.hash === '#classic';
+const Admin = lazy(() => import('@/story/admin/Admin'));
+const route = () => window.location.hash.slice(1);
 
 export default function App() {
-  const [classic, setClassic] = useState(isClassic);
+  const [page, setPage] = useState(route);
 
   useEffect(() => {
-    const sync = () => { setClassic(isClassic()); window.scrollTo(0, 0); };
+    const sync = () => { setPage(route()); window.scrollTo(0, 0); };
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
 
-  if (!classic) return <StoryApp onClassic={() => { window.location.hash = 'classic'; }} />;
+  if (page === 'admin') return <Suspense fallback={null}><Admin /></Suspense>;
+  if (page !== 'classic') return <StoryApp />;
   return (
     <Suspense fallback={null}>
       <ClassicApp />
