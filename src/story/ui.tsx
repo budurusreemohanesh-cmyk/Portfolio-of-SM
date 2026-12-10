@@ -1,0 +1,169 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { animate, AnimatePresence, motion, useMotionValue, useScroll, useSpring } from 'framer-motion';
+import { Emblem } from './art';
+import { CHAPTERS, goTo } from './content';
+
+const EASE = [0.76, 0, 0.24, 1] as const;
+
+/* ───────── Preloader: seal draws, counter runs, curtain lifts ───────── */
+export function Preloader({ onDone }: { onDone: () => void }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const ctl = animate(0, 100, {
+      duration: 2.1,
+      ease: [0.6, 0, 0.3, 1],
+      onUpdate: (v) => setN(Math.round(v)),
+      onComplete: () => {
+        document.fonts.ready.then(() => setTimeout(onDone, 250));
+      },
+    });
+    return () => ctl.stop();
+  }, [onDone]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--ink)] text-[var(--paper)]"
+      exit={{ clipPath: 'inset(0 0 100% 0)' }}
+      initial={{ clipPath: 'inset(0 0 0% 0)' }}
+      transition={{ duration: 1.1, ease: EASE }}
+    >
+      <div className="relative">
+        <motion.div animate={{ rotate: 360 }} transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}>
+          <Emblem size={220} />
+        </motion.div>
+        <svg viewBox="0 0 200 200" className="absolute inset-0" aria-hidden>
+          <text x="100" y="128" textAnchor="middle" fontSize="92" fontStyle="italic" className="f-serif draw-s">S</text>
+        </svg>
+      </div>
+      <div className="absolute bottom-10 left-8 right-8 flex items-end justify-between">
+        <span className="t-label opacity-60">A story in eight chapters</span>
+        <span className="f-serif text-[clamp(3rem,8vw,6rem)] leading-none tabular-nums">{String(n).padStart(3, '0')}</span>
+      </div>
+      <div className="absolute bottom-6 left-8 right-8 h-px bg-[rgba(241,234,218,0.2)]">
+        <div className="h-full bg-[var(--paper)]" style={{ width: `${n}%` }} />
+      </div>
+    </motion.div>
+  );
+}
+
+/* ───────── Split text into words/chars for staggered reveals ───────── */
+export function SplitChars({ text, className, charClass = 'split-char' }: { text: string; className?: string; charClass?: string }) {
+  return (
+    <span className={className} aria-label={text}>
+      {text.split(' ').map((word, wi) => (
+        <span key={wi} className="inline-block whitespace-nowrap" aria-hidden>
+          {[...word].map((c, ci) => (
+            <span key={ci} className={charClass}>{c}</span>
+          ))}
+          {wi < text.split(' ').length - 1 && <span className={charClass}>&nbsp;</span>}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/* ───────── Magnetic wrapper ───────── */
+export function Magnetic({ children, strength = 0.35, className }: { children: ReactNode; strength?: number; className?: string }) {
+  const x = useSpring(0, { stiffness: 180, damping: 14, mass: 0.4 });
+  const y = useSpring(0, { stiffness: 180, damping: 14, mass: 0.4 });
+  return (
+    <motion.div
+      className={className}
+      style={{ x, y, display: 'inline-block' }}
+      onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        x.set((e.clientX - r.left - r.width / 2) * strength);
+        y.set((e.clientY - r.top - r.height / 2) * strength);
+      }}
+      onPointerLeave={() => { x.set(0); y.set(0); }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/* ───────── Ink cursor: dot that swells with a label over [data-cursor] ───────── */
+export function Cursor() {
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const sx = useSpring(x, { stiffness: 500, damping: 40 });
+  const sy = useSpring(y, { stiffness: 500, damping: 40 });
+  const [label, setLabel] = useState<string | null>(null);
+
+  useEffect(() => {
+    const move = (e: PointerEvent) => { x.set(e.clientX); y.set(e.clientY); };
+    const over = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor], a, button');
+      setLabel(el ? el.dataset.cursor ?? '' : null);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerover', over);
+    return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerover', over); };
+  }, [x, y]);
+
+  const big = label !== null && label !== '';
+  return (
+    <motion.div
+      className="cursor pointer-events-none fixed left-0 top-0 z-[95] flex items-center justify-center rounded-full mix-blend-difference bg-[var(--paper)] text-[var(--ink)]"
+      style={{ x: sx, y: sy, translateX: '-50%', translateY: '-50%' }}
+      animate={{ width: big ? 84 : label === '' ? 36 : 10, height: big ? 84 : label === '' ? 36 : 10 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+    >
+      {big && <span className="t-label !text-[10px] !tracking-[0.18em] text-center leading-tight">{label}</span>}
+    </motion.div>
+  );
+}
+
+/* ───────── Fixed chrome: nav, chapter tag, progress ───────── */
+export function Chrome({ chapter, onClassic }: { chapter: number; onClassic: () => void }) {
+  const { scrollYProgress } = useScroll();
+  const ch = CHAPTERS[chapter];
+  return (
+    <>
+      <header className="fixed top-0 inset-x-0 z-[80] flex items-start justify-between p-5 md:p-7 pointer-events-none mix-blend-difference text-[var(--paper)]">
+        <button className="pointer-events-auto flex items-center gap-3" onClick={() => goTo('title')} data-cursor="">
+          <Emblem size={40} />
+          <span className="f-serif italic text-lg leading-none hidden sm:block">Sree Mohanesh</span>
+        </button>
+        <nav className="pointer-events-auto flex border border-current t-label">
+          {[['relics', 'Work'], ['journey', 'Story'], ['contact', 'Contact']].map(([id, l]) => (
+            <button key={id} className="px-3 py-2 md:px-4 hover:bg-[var(--paper)] hover:text-[var(--ink)] transition-colors" onClick={() => goTo(id)}>{l}</button>
+          ))}
+          <button className="px-3 py-2 md:px-4 border-l border-current opacity-60 hover:opacity-100" onClick={onClassic}>Classic</button>
+        </nav>
+      </header>
+
+      <div className="fixed bottom-5 left-5 md:bottom-7 md:left-7 z-[80] hidden md:block mix-blend-difference text-[var(--paper)] pointer-events-none overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={chapter}
+            className="t-label"
+            initial={{ y: '110%' }} animate={{ y: 0 }} exit={{ y: '-110%' }}
+            transition={{ duration: 0.45, ease: EASE }}
+          >
+            Ch. {String(chapter).padStart(2, '0')} — {ch.label}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="fixed right-3 top-1/2 -translate-y-1/2 z-[80] h-32 w-px bg-[rgba(241,234,218,0.25)] mix-blend-difference hidden md:block">
+        <motion.div className="w-full h-full bg-[var(--paper)] origin-top" style={{ scaleY: scrollYProgress }} />
+      </div>
+    </>
+  );
+}
+
+/* Reveal-on-view helper used by simple blocks. */
+export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ y: 40, opacity: 0 }}
+      whileInView={{ y: 0, opacity: 1 }}
+      viewport={{ once: true, margin: '-10% 0px' }}
+      transition={{ duration: 0.9, delay, ease: [0.2, 0.7, 0.2, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+}

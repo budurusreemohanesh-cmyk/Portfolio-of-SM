@@ -1,37 +1,28 @@
-import { AppProviders } from '@/providers/AppProviders';
-import { CustomCursor } from '@/components/effects/CustomCursor';
-import { NoiseOverlay } from '@/components/effects/NoiseOverlay';
-import { ScrollProgress } from '@/components/effects/ScrollProgress';
-import { GridBackground } from '@/components/effects/GridBackground';
-import { PageWrapper } from '@/components/layout/PageWrapper';
-import { Home } from '@/pages/Home';
-import { Toaster } from 'react-hot-toast';
-import '@/styles/globals.css';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import StoryApp from '@/story/StoryApp';
 
-function App() {
+const ClassicApp = lazy(() => import('./ClassicApp'));
+const isClassic = () => window.location.hash === '#classic';
+
+export default function App() {
+  const [classic, setClassic] = useState(isClassic);
+
+  useEffect(() => {
+    const sync = () => { setClassic(isClassic()); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+
+  if (!classic) return <StoryApp onClassic={() => { window.location.hash = 'classic'; }} />;
   return (
-    <AppProviders>
-      <CustomCursor />
-      <NoiseOverlay />
-      <ScrollProgress />
-      <GridBackground />
-      <PageWrapper>
-        <Home />
-      </PageWrapper>
-      <Toaster 
-        position="bottom-right"
-        toastOptions={{
-          className: '!bg-white !text-black !border-4 !border-black !rounded-none !shadow-neo-sm !font-display !font-bold',
-          style: {
-            background: '#FFFDF5',
-            color: '#000000',
-            border: '4px solid #000000',
-            borderRadius: '0px',
-          }
-        }}
-      />
-    </AppProviders>
+    <Suspense fallback={null}>
+      <ClassicApp />
+      <button
+        onClick={() => { history.pushState('', '', window.location.pathname); window.dispatchEvent(new HashChangeEvent('hashchange')); }}
+        className="fixed bottom-4 left-4 z-[200] border-4 border-black bg-[#FF6B6B] px-4 py-2 font-black uppercase text-black shadow-neo-sm"
+      >
+        ▶ Story mode
+      </button>
+    </Suspense>
   );
 }
-
-export default App;
