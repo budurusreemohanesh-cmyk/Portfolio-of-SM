@@ -8,6 +8,8 @@ import { Backdrop, Column, GithubIcon } from '../art';
 import { CINEMA, PHONE, imageSrc, popIn, scroller, type Relic } from '../content';
 import { useContent } from '../store';
 
+const COUNT: Record<number, string> = { 1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight' };
+
 /* ───────── Ch.2 — The Relics: horizontal gallery, projects are the only colour ───────── */
 export function Relics() {
   const root = useRef<HTMLElement>(null);
@@ -34,21 +36,34 @@ export function Relics() {
     });
   }, { scope: root });
 
+  // Keyboard users: the gallery only moves with page scroll, so tabbing to an off-screen panel scrolls the page
+  // to the point where that panel sits in the middle of the screen.
+  const showFocused = (e: React.FocusEvent) => {
+    if (!matchMedia(CINEMA).matches || !(e.target as HTMLElement).matches(':focus-visible')) return;
+    const panel = [...track.current!.children].find((c) => c.contains(e.target as Node)) as HTMLElement | undefined;
+    const spacer = root.current!.parentElement!;
+    if (!panel) return;
+    const dist = track.current!.scrollWidth - window.innerWidth;
+    const x = Math.min(dist, Math.max(0, panel.offsetLeft + panel.offsetWidth / 2 - window.innerWidth / 2));
+    const y = spacer.getBoundingClientRect().top + window.scrollY + x;
+    if (scroller.lenis) scroller.lenis.scrollTo(y, { duration: 0.8 }); else window.scrollTo(0, y);
+  };
+
   return (
-    <section id="relics" ref={root} className="isolate relative overflow-hidden bg-[var(--paper)] md:h-[100svh]">
+    <section id="relics" ref={root} className="isolate relative overflow-clip bg-[var(--paper)] md:h-[100svh]">
       <Backdrop tone="lemon" />
       {/* background colonnade, slower layer */}
       <div className="colonnade absolute inset-y-0 left-0 hidden md:flex items-end gap-[8vw] pl-[20vw] opacity-25 pointer-events-none">
         {Array.from({ length: 10 }, (_, i) => <Column key={i} className="h-[92vh] w-[12vw]" h={640} />)}
       </div>
 
-      <div ref={track} className="relative flex flex-col md:flex-row md:h-full md:w-max">
+      <div ref={track} onFocus={showFocused} className="relative flex flex-col md:flex-row md:h-full md:w-max">
         <div className="relics-intro flex shrink-0 flex-col justify-center gap-6 px-6 pt-28 pb-10 md:w-[62vw] md:px-[7vw] md:py-0">
           <span className="t-label">Chapter II — The relics</span>
           <h2 className="f-serif font-black uppercase leading-[0.85] text-[clamp(3rem,8vw,8.5rem)]">
-            Three things<br />he built.
+            {COUNT[RELICS.length] ?? RELICS.length} things<br />he built.
           </h2>
-          <p className="caption">Each one began as a problem someone actually had. Each one <b>still glows</b>. Click a relic to open its story.</p>
+          <p className="caption">Each one began as a problem someone actually had. Each one <b>still glows</b>. Open any of them for the full story.</p>
         </div>
 
         {RELICS.map((r) => <RelicPanel key={r.id} relic={r} onOpen={() => setOpen(r)} />)}
@@ -82,7 +97,7 @@ function RelicPanel({ relic, onOpen }: { relic: Relic; onOpen: () => void }) {
       <motion.button
         onClick={onOpen}
         data-cursor="Open"
-        className="relative z-10 w-[min(86vw,520px)] text-left [perspective:900px]"
+        className="relative z-10 w-[min(86vw,520px)] md:w-[min(520px,calc((100svh-18vh-280px)*1.6))] text-left [perspective:900px]"
         onPointerMove={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           ry.set(((e.clientX - r.left) / r.width - 0.5) * 16);
@@ -95,18 +110,33 @@ function RelicPanel({ relic, onOpen }: { relic: Relic; onOpen: () => void }) {
             <img src={imageSrc(relic.image)} alt={`${relic.title} screenshot`} className="h-full w-full object-cover object-top" loading="lazy" />
           </motion.div>
           <div className="flex items-end justify-between gap-4 p-4">
-            <div>
+            <div className="min-w-0">
               <div className="t-label t-coral">{relic.kind}</div>
               <div className="f-serif text-[clamp(1.6rem,2.6vw,2.4rem)] font-black leading-none mt-1">{relic.title}</div>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {relic.stack.slice(0, 4).map((s) => <span key={s} className="border border-[rgba(241,234,218,0.45)] px-2 py-0.5 text-[11px] font-semibold">{s}</span>)}
+              </div>
             </div>
             <span className="f-serif italic text-4xl opacity-30">{relic.no}</span>
           </div>
         </motion.div>
       </motion.button>
-      <p className="relative z-10 mt-4 max-w-[480px] text-center text-sm leading-relaxed opacity-80 md:hidden">{relic.blurb}</p>
-      <Column className="relative -mt-2 w-[min(70vw,380px)] h-[22vh] md:h-[36vh]" h={300} />
+      <p className="relative z-10 mt-4 max-w-[480px] text-center text-sm leading-relaxed opacity-80">{relic.blurb}</p>
+      <div className="relative z-10 mt-3 flex items-center gap-5 t-label">
+        <button onClick={onOpen} className="underline decoration-[var(--coral)] decoration-2 underline-offset-4 hover:text-[var(--coral)]">Read the story</button>
+        <Links relic={relic} />
+      </div>
+      <Column className="relative mt-2 w-[min(70vw,380px)] h-[14vh] md:h-[18vh]" h={300} />
     </div>
   );
+}
+
+function Links({ relic }: { relic: Relic }) {
+  const cls = 'inline-flex items-center gap-1 hover:text-[var(--coral)]';
+  return <>
+    {relic.live && <a href={relic.live} target="_blank" rel="noreferrer" data-cursor="Visit" className={cls}>Live <ArrowUpRight size={13} /></a>}
+    {relic.github && <a href={relic.github} target="_blank" rel="noreferrer" data-cursor="GitHub" className={cls}>Code <ArrowUpRight size={13} /></a>}
+  </>;
 }
 
 /* Full-screen case study; the image morphs out of the relic via shared layoutId. */
@@ -169,11 +199,18 @@ function CaseStudy({ relic, onClose, onNext }: { relic: Relic | null; onClose: (
                   <div className="flex flex-wrap gap-2">
                     {relic.stack.map((s) => <span key={s} className="border-2 border-[var(--ink)] px-3 py-1 text-sm font-semibold">{s}</span>)}
                   </div>
-                  {relic.github && (
-                    <a href={relic.github} target="_blank" rel="noreferrer" data-cursor="GitHub" className="sv-btn mt-8 inline-flex items-center gap-2 bg-[var(--ink)] text-[var(--paper)] px-5 py-3 font-semibold hover:bg-[var(--coral)] hover:text-[#12100e] transition-colors">
-                      <GithubIcon size={18} /> View the code <ArrowUpRight size={18} />
-                    </a>
-                  )}
+                  <div className="mt-8 flex flex-wrap gap-4">
+                    {relic.live && (
+                      <a href={relic.live} target="_blank" rel="noreferrer" data-cursor="Visit" className="sv-btn inline-flex items-center gap-2 bg-[var(--coral)] text-[#12100e] px-5 py-3 font-semibold hover:bg-[var(--ink)] transition-colors">
+                        Try it live <ArrowUpRight size={18} />
+                      </a>
+                    )}
+                    {relic.github && (
+                      <a href={relic.github} target="_blank" rel="noreferrer" data-cursor="GitHub" className="sv-btn inline-flex items-center gap-2 bg-[var(--ink)] text-[var(--paper)] px-5 py-3 font-semibold hover:bg-[var(--coral)] hover:text-[#12100e] transition-colors">
+                        <GithubIcon size={18} /> View the code <ArrowUpRight size={18} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
               {next && (
@@ -312,10 +349,15 @@ function PhoneIdle({ p }: { p: MotionValue<number> }) {
 
 function Fragment({ f, p, i }: { f: Frag; p: MotionValue<number>; i: number }) {
   // each fragment starts later and lands earlier → a staggered assembly
-  const k = Math.min(1, window.innerWidth / 1100); // keep the scatter on-screen on phones
+  // Scatter sideways, but on phones stop each chip 10px short of the screen edge (chip ≈ 6px per mono char + padding).
+  const W = window.innerWidth;
+  const k = Math.min(1, W / 1100);
+  const startX = (W - 260) / 2 + (f.slot[0] / 100) * 260; // chip's resting left edge (phone is 260px wide on phones)
+  const chipW = f.code.length * 6 + 20;
+  const fx = W >= 768 ? f.from[0] * k : Math.max(10 - startX, Math.min(f.from[0] * k, W - 10 - startX - chipW));
   const a = i * 0.06;
   const b = Math.min(1, 0.55 + i * 0.06);
-  const x = useTransform(p, [a, b], [f.from[0] * k, 0], { clamp: true });
+  const x = useTransform(p, [a, b], [fx, 0], { clamp: true });
   const y = useTransform(p, [a, b], [f.from[1] * k, 0], { clamp: true });
   const rotate = useTransform(p, [a, b], [f.from[2], 0], { clamp: true });
   const codeO = useTransform(p, [b - 0.08, b], [1, 0], { clamp: true });
@@ -323,8 +365,8 @@ function Fragment({ f, p, i }: { f: Frag; p: MotionValue<number>; i: number }) {
   const [l, t, w, h] = f.slot;
 
   return (
-    <motion.div className="absolute" style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%`, x, y, rotate }}>
-      <motion.div style={{ opacity: codeO }} className="absolute left-0 top-0 whitespace-nowrap border border-[rgba(241,234,218,0.5)] bg-[#0e0d0c] px-2 py-1 f-mono text-[11px] text-[var(--ink)] shadow-[-2px_2px_0_var(--cyan)]">
+    <motion.div className="absolute z-20" style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%`, x, y, rotate }}>
+      <motion.div style={{ opacity: codeO }} className="absolute left-0 top-0 whitespace-nowrap border border-[rgba(241,234,218,0.5)] bg-[#0e0d0c] px-2 py-1 f-mono text-[10px] md:text-[11px] text-[var(--ink)] shadow-[-2px_2px_0_var(--cyan)]">
         {f.code}
       </motion.div>
       <motion.div style={{ opacity: uiO }} className="absolute inset-0">

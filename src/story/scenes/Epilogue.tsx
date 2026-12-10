@@ -43,7 +43,7 @@ export function Journey() {
           <h2 className="f-serif font-black uppercase leading-[0.85] text-[clamp(3rem,8vw,8rem)] mt-4">How he<br />got <span className="italic font-light normal-case">here</span>.</h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-5 md:grid-cols-6 md:auto-rows-[230px] md:grid-flow-dense">
+        <div className="mt-16 grid gap-5 md:grid-cols-6 md:auto-rows-[minmax(230px,auto)] md:grid-flow-dense">
           {panels.slice(0, 1).map((j, i) => <Panel key={i} j={j} i={i} />)}
           <ComicCell className="md:col-span-2 md:row-span-2 min-h-[380px]" i={1}>
             <div className="panel-inner absolute inset-[-14%_0] halftone"><Portrait className="absolute inset-0 h-full w-full" /></div>
@@ -262,6 +262,8 @@ export function Contact() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    // Honeypot: people never see the "website" field, bots fill it. Pretend success, send nothing.
+    if ((e.currentTarget as HTMLFormElement).website.value) { toast.success('Message sent — I’ll write back soon.'); setForm(EMPTY); return; }
     setSending(true);
     try {
       await fetch(CONTACT_ENDPOINT, {
@@ -278,10 +280,10 @@ export function Contact() {
     }
   };
 
-  const field = (id: keyof typeof EMPTY, label: string, type = 'text', required = true) => (
+  const field = (id: keyof typeof EMPTY, label: string, type = 'text', required = true, auto = 'off') => (
     <label className="block">
       <span className="t-label opacity-60">{label}</span>
-      <input id={`c-${id}`} type={type} required={required} value={form[id]} className="field"
+      <input id={`c-${id}`} name={id} type={type} required={required} autoComplete={auto} value={form[id]} className="field"
         onChange={(e) => setForm((f) => ({ ...f, [id]: e.target.value }))} />
     </label>
   );
@@ -303,7 +305,7 @@ export function Contact() {
           </motion.h2>
           <div className="mt-12 flex flex-wrap items-center gap-6">
             <span className="inline-flex items-center gap-2 border border-[rgba(241,234,218,0.3)] px-3 py-2 t-label">
-              <span className="h-2 w-2 rounded-full bg-[var(--sun)] animate-pulse" /> Open to internships & freelance
+              <span className="h-2 w-2 rounded-full bg-[var(--sun)] animate-pulse" /> Open to full-time roles, internships & freelance
             </span>
             <span className="t-label opacity-70">Tirupati, IN — {time}</span>
           </div>
@@ -320,17 +322,18 @@ export function Contact() {
         </div>
 
         <form onSubmit={submit} className="space-y-6 self-end">
+          <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
           <div className="grid gap-6 sm:grid-cols-2">
-            {field('name', 'Your name')}
-            {field('email', 'Email', 'email')}
+            {field('name', 'Your name', 'text', true, 'name')}
+            {field('email', 'Email', 'email', true, 'email')}
           </div>
           <div className="grid gap-6 sm:grid-cols-2">
-            {field('mobile', 'Phone / WhatsApp', 'tel', false)}
+            {field('mobile', 'Phone / WhatsApp', 'tel', false, 'tel')}
             {field('subject', 'Subject')}
           </div>
           <label className="block">
             <span className="t-label opacity-60">Tell me about it</span>
-            <textarea id="c-message" required rows={4} value={form.message} className="field resize-none"
+            <textarea id="c-message" name="message" required rows={4} value={form.message} className="field resize-none"
               onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))} />
           </label>
           <Magnetic strength={0.25}>

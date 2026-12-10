@@ -8,6 +8,10 @@ import { Home } from '@/pages/Home';
 import { Toaster } from 'react-hot-toast';
 import '@/styles/globals.css';
 
+// Fonts only the classic site uses — loaded with it, not on every visit to the story site.
+const fonts = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;900&family=Manrope:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap' });
+document.head.append(fonts);
+
 export default function ClassicApp() {
   return (
     <AppProviders>

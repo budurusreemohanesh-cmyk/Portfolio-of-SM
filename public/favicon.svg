@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none">
-  <!-- Neobrutalist Shadow -->
-  <rect x="6" y="6" width="38" height="38" fill="#000000" />
-  <!-- Neobrutalist Main Frame (using neo-secondary color #FFD93D) -->
-  <rect x="2" y="2" width="38" height="38" fill="#FFD93D" stroke="#000000" stroke-width="4" />
-  <!-- SM text in bold neobrutalist styling -->
-  <text x="21" y="29" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-size="20" font-weight="900" fill="#000000" text-anchor="middle" letter-spacing="-1">SM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Brooklyn-red print badge: cyan misprint plate, red block, cream SM with ink offset -->
+  <rect x="7" y="7" width="55" height="55" fill="#19c6ff"/>
+  <rect x="2" y="2" width="55" height="55" fill="#e8322b" stroke="#0e0d0c" stroke-width="3"/>
+  <text x="31.5" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="900" font-style="italic" letter-spacing="-2" fill="#0e0d0c">SM</text>
+  <text x="29.5" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="900" font-style="italic" letter-spacing="-2" fill="#f1eada">SM</text>
 </svg>

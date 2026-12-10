@@ -122,12 +122,12 @@ export function Chrome({ chapter }: { chapter: number }) {
   const ch = CHAPTERS[chapter];
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-[80] flex items-start justify-between p-5 md:p-7 pointer-events-none mix-blend-difference text-[var(--ink)]">
-        <button className="pointer-events-auto flex items-center gap-3" onClick={() => goTo('title')} data-cursor="">
-          <Emblem size={40} />
-          <span className="f-serif italic text-lg leading-none hidden sm:block">Sree Mohanesh</span>
+      <header className="fixed top-0 inset-x-0 z-[80] flex items-center justify-between p-4 md:p-7 pointer-events-none text-[var(--ink)]">
+        <button className="pointer-events-auto flex items-center gap-3" onClick={() => goTo('title')} data-cursor="" aria-label="Sree Mohanesh — back to the top">
+          <span aria-hidden className="grid h-10 w-10 place-items-center border-2 border-[#0e0d0c] bg-[var(--coral)] shadow-[3px_3px_0_var(--cyan)] f-serif italic font-black text-[17px] tracking-[-0.06em] text-[var(--ink)] [text-shadow:1.5px_1.5px_0_#0e0d0c]">SM</span>
+          <span className="f-serif italic text-lg leading-none hidden sm:block bg-[#0e0d0c] px-2 py-1">Sree Mohanesh</span>
         </button>
-        <nav className="pointer-events-auto flex border border-current t-label">
+        <nav className="pointer-events-auto flex border border-[var(--ink)] bg-[#0e0d0c] shadow-[3px_3px_0_var(--coral)] t-label">
           {[['relics', 'Work'], ['journey', 'Story'], ['contact', 'Contact']].map(([id, l]) => (
             <button key={id} className="px-3 py-2 md:px-4 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors" onClick={() => goTo(id)}>{l}</button>
           ))}

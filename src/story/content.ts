@@ -14,7 +14,12 @@ export const imageSrc = (src: string) => (src.startsWith('asset:') ? ASSETS[src.
 export const scroller: { lenis: Lenis | null } = { lenis: null };
 
 export function goTo(id: string) {
-  scroller.lenis?.scrollTo(`#${id}`, { duration: 1.6 });
+  // A pinned section is moved around while pinned, so aim at its pin-spacer (its real place in the page).
+  const el = document.getElementById(id);
+  const target = el?.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el;
+  if (!target) return;
+  if (scroller.lenis) scroller.lenis.scrollTo(target, { duration: 1.6 });
+  else target.scrollIntoView();
 }
 
 export const INK = '#12100e';
