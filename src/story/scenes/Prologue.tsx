@@ -137,7 +137,7 @@ export function BlankScreen() {
       <Figure className="fig absolute -bottom-[6%] -left-[4%] w-[min(46vw,520px)] origin-bottom-left hidden md:block" />
 
       <div className="relative z-10 md:static flex flex-col gap-4 p-6 pt-28 md:p-0">
-        <p className="cap cap-1 caption md:absolute md:left-[7%] md:top-[18%]">Tirupati, Jan 31, 2023. A student sits in front of a <b>blank screen</b>.</p>
+        <p className="cap cap-1 caption md:absolute md:left-[7%] md:top-[18%]">Tirupati, Jan 31. A student sits in front of a <b>blank screen</b>.</p>
         <p className="cap cap-2 caption md:absolute md:right-[7%] md:top-[30%]">He doesn't know it yet — but one line of code is about to <b>change everything</b>.</p>
         <p className="cap cap-3 caption md:absolute md:right-[10%] md:bottom-[14%]">And the screen <b>answered</b>.</p>
       </div>
