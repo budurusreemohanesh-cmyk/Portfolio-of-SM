@@ -96,7 +96,7 @@ export function Cursor() {
     const move = (e: PointerEvent) => { x.set(e.clientX); y.set(e.clientY); };
     const over = (e: PointerEvent) => {
       const el = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor], a, button');
-      setLabel(el ? el.dataset.cursor ?? '' : null);
+      setLabel(el && el.dataset.cursor !== 'none' ? el.dataset.cursor ?? '' : null); // "none" keeps the small dot, for games
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerover', over);
@@ -152,6 +152,35 @@ export function Chrome({ chapter }: { chapter: number }) {
       </div>
     </>
   );
+}
+
+/* Chapter opening: the numeral is stamped onto the page, and stamps again when you touch it. */
+export function ChapterMark({ no, name, className = '' }: { no: string; name: string; className?: string }) {
+  const [hit, setHit] = useState(0);
+  return (
+    <span className={`t-label inline-flex items-center gap-4 ${className}`} onPointerEnter={() => setHit((n) => n + 1)}>
+      <span className="relative grid h-14 w-14 shrink-0 place-items-center" aria-hidden>
+        <motion.svg key={`b${hit}`} viewBox="-60 -60 120 120" className="absolute -inset-7" initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: [0, 1, 1, 0], scale: 1.15 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.22 }}>
+          {Array.from({ length: 12 }, (_, i) => <path key={i} d="M0,-37 V-52" transform={`rotate(${i * 30 + 8})`} stroke={i % 2 ? 'var(--sun)' : 'var(--ink)'} strokeWidth="4" strokeLinecap="round" />)}
+        </motion.svg>
+        <motion.span key={hit} className="grid h-full w-full place-items-center border-2 border-[#0e0d0c] bg-[var(--coral)] shadow-[4px_4px_0_var(--cyan)] f-serif text-2xl font-black italic tracking-[-0.04em] text-[var(--ink)] [text-shadow:2px_2px_0_#0e0d0c]"
+          initial={{ scale: hit ? 1.7 : 3, rotate: 18, opacity: 0 }} whileInView={{ scale: 1, rotate: -7, opacity: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 520, damping: 22, delay: hit ? 0 : 0.15 }}>
+          {no}
+        </motion.span>
+      </span>
+      <span><span className="sr-only">Chapter {no} — </span>{name}</span>
+    </span>
+  );
+}
+
+/* Heading text whose letters jump under the pointer (each letter's box stays put, only the ink moves). */
+export function Pop({ children }: { children: string }) {
+  return <>
+    <span className="sr-only">{children}</span>
+    <span aria-hidden>
+      {children.split(' ').map((w, i) => <span key={i}>{i > 0 && ' '}<span className="inline-block whitespace-nowrap">{[...w].map((c, j) => <span key={j} className="pop"><span>{c}</span></span>)}</span></span>)}
+    </span>
+  </>;
 }
 
 /* Reveal-on-view helper used by simple blocks. */

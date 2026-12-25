@@ -129,10 +129,6 @@ html:has(.story) { scrollbar-width: none; }
 }
 
 /* panels + buttons: hover jolts the plates */
-/* Hold-to-build phone screen: flat night ink + fine halftone */
-.phone-screen {
-  background: radial-gradient(circle, rgba(232, 50, 43, 0.2) 0 30%, transparent 34%) 0 0 / 7px 7px, #141210;
-}
 .panel:hover { box-shadow: -9px -3px 0 var(--cyan), 9px 7px 0 var(--magenta); }
 .sv-btn { box-shadow: -3px 2px 0 var(--cyan), 3px -2px 0 var(--magenta); transition: box-shadow .15s steps(2), transform .3s; }
 .sv-btn:hover { box-shadow: -7px 3px 0 var(--cyan), 7px -4px 0 var(--magenta); }
@@ -165,7 +161,7 @@ html:has(.story) { scrollbar-width: none; }
 }
 /* glitch bands flicker on the same beat as the portrait */
 .sv-glitch {
-  background: linear-gradient(transparent 21%, var(--cyan) 21% 22.4%, transparent 22.4% 63%, var(--magenta) 63% 63.7%, transparent 63.7% 84%, var(--cyan) 84% 84.5%, transparent 84.5%);
+  background: linear-gradient(transparent 21%, var(--cyan) 21% calc(21% + 12px), transparent calc(21% + 12px) 63%, var(--magenta) 63% calc(63% + 6px), transparent calc(63% + 6px) 84%, var(--cyan) 84% calc(84% + 5px), transparent calc(84% + 5px));
   mix-blend-mode: var(--blend); opacity: 0; animation: sv-band 3.2s steps(1) infinite;
 }
 @keyframes sv-band { 88% { opacity: 0.7; transform: translateX(-3%); } 91% { transform: translateX(4%); } 94% { opacity: 0; transform: none; } }
@@ -195,3 +191,46 @@ html:has(.story) { scrollbar-width: none; }
 
 /* hobby spot art: misregistered cyan / red plates behind the cream key line */
 .hobby-art { filter: drop-shadow(-3px 2px 0 rgba(25, 198, 255, 0.85)) drop-shadow(3px -2px 0 rgba(232, 50, 43, 0.85)); }
+
+/* hobby toys: small idle loops, off for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hob-sway, .hob-pulse { transform-box: fill-box; transform-origin: 50% 100%; animation: hob-sway 3.6s ease-in-out infinite alternate; }
+  .hob-late { animation-delay: -1.8s; }
+  .hob-pulse { transform-origin: center; animation: hob-pulse 1.1s ease-in-out infinite alternate; }
+  .hob-road { animation: hob-road 1.1s linear infinite; }
+  .hob-bob { animation: hob-bob 1.3s ease-in-out infinite alternate; }
+}
+@keyframes hob-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+@keyframes hob-pulse { to { transform: scale(1.12); } }
+@keyframes hob-road { to { stroke-dashoffset: -11; } }
+@keyframes hob-bob { to { transform: translateY(-5px); } }
+
+/* heading letters that jump under the pointer */
+.pop { display: inline-block; }
+.pop > span { display: inline-block; transition: transform 0.55s cubic-bezier(0.3, 1.8, 0.5, 1), color 0.4s; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pop:hover > span { transform: translateY(-0.13em) rotate(-7deg); color: var(--sun); transition-duration: 0.08s; }
+}
+
+/* Event POS demo: the 20-second rush clock */
+.rush { width: 0; animation: rush 20s linear; }
+@keyframes rush { from { width: 100%; } to { width: 0; } }
+
+/* projects hang from a drying line: --line is the gap above the card, --card its width */
+.relics { --card: min(86vw, 520px); --line: 44px; }
+@media (min-width: 768px) { .relics { --card: min(42vw, 860px); } }
+@media (prefers-reduced-motion: no-preference) { .hob-nudge { animation: nudge 0.9s ease-in-out infinite alternate; } }
+@keyframes nudge { from { margin-left: -4px; } to { margin-left: 4px; } }
+
+/* blank screen: the laptop jolts on every key */
+.jolt-a { animation: jolt-a 0.12s ease-out; }
+.jolt-b { animation: jolt-b 0.12s ease-out; }
+@keyframes jolt-a { from { transform: translateY(2.5px); } }
+@keyframes jolt-b { from { transform: translateY(2.5px); } }
+
+/* portrait: the pupils follow --ex/--ey, --wink closes one eye (custom properties reach every misprint plate) */
+.sv-look { transform: translate(var(--ex, 0), var(--ey, 0)); transition: transform 0.12s ease-out; }
+.sv-wink { opacity: var(--wink, 0); }
+.sv-lid { transform: translateY(calc(var(--wink, 0) * 7px)); transition: transform 0.08s; }
+@media (prefers-reduced-motion: no-preference) { .gear { animation: gear linear infinite; } }
+@keyframes gear { to { transform: rotate(360deg); } }

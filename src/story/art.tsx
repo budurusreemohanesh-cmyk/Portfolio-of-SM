@@ -137,25 +137,6 @@ export function Figure({ className, style }: { className?: string; style?: CSSPr
   );
 }
 
-/** Classical column with fluting — the relic pedestals. */
-export function Column({ className, style, h = 420 }: { className?: string; style?: CSSProperties; h?: number }) {
-  const flutes = Array.from({ length: 9 }, (_, i) => 34 + i * 16.5);
-  return (
-    <svg viewBox={`0 0 240 ${h}`} className={className} style={style} aria-hidden preserveAspectRatio="xMidYMax meet">
-      <rect x="10" y="0" width="220" height="26" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
-      <rect x="10" y="0" width="220" height="26" fill="url(#h-light)" />
-      <path d="M22,26 L218,26 L204,48 L36,48Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
-      <rect x="30" y="48" width="180" height={h - 80} fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
-      {flutes.map((x) => (
-        <line key={x} x1={x} y1="52" x2={x} y2={h - 36} stroke="var(--ink)" strokeWidth="1.2" />
-      ))}
-      <rect x="150" y="48" width="60" height={h - 80} fill="url(#h-mid)" />
-      <rect x="0" y={h - 32} width="240" height="32" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
-      <rect x="0" y={h - 32} width="240" height="32" fill="url(#h-light)" />
-    </svg>
-  );
-}
-
 /** Comic backdrop, printed flat: spot colours, speed lines, stepped halftone, misprinted halo, glitch bands. */
 export type Tone = 'dawn' | 'lemon' | 'sky' | 'lilac' | 'sunset' | 'night' | 'violet';
 export function Backdrop({ tone }: { tone: Tone }) {
@@ -248,13 +229,14 @@ export function Portrait({ className }: { className?: string }) {
           { id: 'eye-r', cx: 170, shape: 'M183,147 C178,140 164,139 157,146 C162,153 177,154 183,147Z', lid: 'M185,147 C179,138 163,137 156,145', low: 'M179,156 C173,159 166,159 161,156' }].map((e) => (
           <g key={e.id}>
             <path d={e.shape} fill={PAPER} />
-            <g clipPath={`url(#${e.id})`}>
+            <g clipPath={`url(#${e.id})`}><g className="sv-look">
               <circle cx={e.cx} cy="147" r="6.8" fill="#2e1b11" />
               <circle cx={e.cx} cy="147" r="3.4" fill={INK} />
               <circle cx={e.cx + 2.6} cy="144" r="2.3" fill={PAPER} />
               <circle cx={e.cx - 2.6} cy="150.4" r="0.9" fill={PAPER} opacity="0.8" />
-            </g>
-            <path d={e.lid} fill="none" stroke={INK} strokeWidth="3.6" strokeLinecap="round" />
+            </g></g>
+            {e.id === 'eye-r' && <path className="sv-wink" d="M184,148 C178,137 163,137 156,146 C162,155 178,156 184,148Z" fill={SKIN} />}
+            <path className={e.id === 'eye-r' ? 'sv-lid' : undefined} d={e.lid} fill="none" stroke={INK} strokeWidth="3.6" strokeLinecap="round" />
             <path d={e.low} fill="none" stroke={INK} strokeWidth="1.2" strokeLinecap="round" opacity="0.55" />
           </g>
         ))}
@@ -308,70 +290,6 @@ export function Portrait({ className }: { className?: string }) {
       {/* glitch slices that flicker on a beat */}
       <rect className="sv-slice" x="0" y="118" width="300" height="7" fill={CYAN} style={{ mixBlendMode: 'multiply' }} />
       <rect className="sv-slice sv-slice-2" x="0" y="214" width="300" height="4" fill={MAGENTA} style={{ mixBlendMode: 'multiply' }} />
-    </svg>
-  );
-}
-
-/** Hand-drawn spot illustrations for the hobby cards (cream line, hatch shading, flat spot colours). */
-export type HobbyKind = 'ride' | 'content' | 'explore';
-export function HobbyArt({ kind, className }: { kind: HobbyKind; className?: string }) {
-  const L = { stroke: 'var(--ink)', strokeWidth: 2.4, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-  return (
-    <svg viewBox="0 0 240 140" className={className} aria-hidden>
-      {kind === 'ride' && (
-        <g>
-          {[64, 78, 92].map((y, i) => <line key={y} x1={8 + i * 6} y1={y} x2={34 + i * 4} y2={y} {...L} strokeWidth={2} opacity={0.6} />)}
-          <line x1="0" y1="122" x2="240" y2="122" {...L} />
-          <rect x="0" y="123" width="240" height="17" fill="url(#h-light)" opacity="0.5" />
-          {[62, 180].map((cx) => (
-            <g key={cx}>
-              <circle cx={cx} cy="98" r="23" fill="#141210" {...L} strokeWidth={6} />
-              <circle cx={cx} cy="98" r="13" fill="none" {...L} strokeWidth={1.4} />
-              {[0, 45, 90, 135].map((a) => <line key={a} x1={cx - 13} y1="98" x2={cx + 13} y2="98" {...L} strokeWidth={1} transform={`rotate(${a} ${cx} 98)`} />)}
-              <circle cx={cx} cy="98" r="3.5" fill="var(--ink)" />
-            </g>
-          ))}
-          <path d="M62,98 L104,92 L120,104 L96,104Z" fill="none" {...L} />
-          <path d="M98,76 L138,76 L140,104 L100,104Z" fill="url(#h-mid)" {...L} />
-          <path d="M96,104 L52,100" {...L} strokeWidth={5} stroke="#19c6ff" />
-          <path d="M44,74 L84,66 L114,66 L112,74 L84,76Z" fill="var(--ink)" {...L} />
-          <path d="M110,66 Q122,48 152,54 L156,70 L114,74Z" fill="#e8322b" {...L} />
-          <path d="M152,54 L180,98" {...L} strokeWidth={4.5} />
-          <path d="M146,46 L160,40 M160,40 L166,42" {...L} strokeWidth={3.5} />
-          <circle cx="164" cy="62" r="7" fill="#ffd23f" {...L} />
-          <path d="M158,82 Q176,70 196,84" fill="none" {...L} />
-        </g>
-      )}
-      {kind === 'content' && (
-        <g>
-          <rect x="34" y="30" width="66" height="96" rx="6" fill="url(#h-light)" {...L} transform="rotate(-10 67 78)" />
-          <rect x="52" y="22" width="66" height="96" rx="6" fill="#141210" {...L} transform="rotate(-4 85 70)" />
-          <rect x="92" y="14" width="66" height="112" rx="9" fill="#141210" {...L} />
-          <rect x="99" y="24" width="52" height="80" fill="#e8322b" {...L} strokeWidth={1.6} />
-          <circle cx="125" cy="62" r="16" fill="#ffd23f" {...L} />
-          <path d="M120,54 L133,62 L120,70Z" fill="#12100e" />
-          <circle cx="106" cy="31" r="3" fill="#ffd23f" />
-          <line x1="116" y1="115" x2="134" y2="115" {...L} />
-          <circle cx="196" cy="52" r="26" fill="none" {...L} strokeWidth={6} stroke="#ffd23f" />
-          <circle cx="196" cy="52" r="26" fill="none" {...L} strokeWidth={1.4} />
-          <path d="M196,78 L196,104 M196,104 L178,128 M196,104 L214,128 M196,104 L196,128" {...L} />
-          <path d="M10,112 L24,96 L36,104 L54,82" fill="none" {...L} stroke="#19c6ff" strokeWidth={3} />
-          <path d="M46,82 L54,82 L54,90" fill="none" {...L} stroke="#19c6ff" strokeWidth={3} />
-        </g>
-      )}
-      {kind === 'explore' && (
-        <g>
-          <circle cx="58" cy="34" r="14" fill="#ffd23f" {...L} />
-          <path d="M0,118 L56,52 L92,92 L138,34 L196,100 L240,72 L240,140 L0,140Z" fill="url(#h-mid)" {...L} />
-          <path d="M56,52 L66,64 L58,62 L50,68Z M138,34 L150,48 L140,46 L130,52Z" fill="var(--ink)" />
-          <path d="M96,140 C110,118 150,116 140,100 C132,88 112,94 118,82" fill="#141210" {...L} strokeWidth={14} stroke="var(--ink)" />
-          <path d="M96,140 C110,118 150,116 140,100 C132,88 112,94 118,82" fill="none" stroke="#141210" strokeWidth={9} strokeLinecap="round" />
-          <path d="M96,140 C110,118 150,116 140,100 C132,88 112,94 118,82" fill="none" stroke="#ffd23f" strokeWidth={1.6} strokeDasharray="5 6" />
-          <path d="M186,58 C172,58 166,46 166,38 A20,20 0 0 1 206,38 C206,46 200,58 186,58Z" transform="translate(0 4)" fill="#e8322b" {...L} />
-          <circle cx="186" cy="40" r="6" fill="#141210" {...L} strokeWidth={1.6} />
-          <ellipse cx="186" cy="66" rx="10" ry="3" fill="none" {...L} strokeWidth={1.4} />
-        </g>
-      )}
     </svg>
   );
 }

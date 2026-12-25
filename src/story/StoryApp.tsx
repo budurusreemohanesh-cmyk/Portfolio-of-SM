@@ -6,11 +6,16 @@ import { useGSAP } from '@gsap/react';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Toaster } from 'react-hot-toast';
 import { HatchDefs } from './art';
-import { CHAPTERS, CINEMA, scroller } from './content';
+import { CHAPTERS, scroller } from './content';
 import { Chrome, Cursor, Preloader } from './ui';
-import { BlankScreen, Title } from './scenes/Prologue';
-import { HoldToBuild, Relics } from './scenes/Work';
-import { Contact, Hobbies, Journey, Motto, Toolkit } from './scenes/Epilogue';
+import { BlankScreen } from './scenes/Blank';
+import { Title } from './scenes/Prologue';
+import { PrintShop } from './scenes/Press';
+import { Relics } from './scenes/Work';
+import { Contact, Motto } from './scenes/Epilogue';
+import { Journey } from './scenes/Journey';
+import { Toolkit } from './scenes/Toolkit';
+import { Hobbies } from './scenes/Hobbies';
 import './story.css';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -39,9 +44,9 @@ export default function StoryApp() {
   useEffect(() => {
     const onFocus = (e: FocusEvent) => {
       const el = e.target as HTMLElement;
-      if (!scroller.lenis || !el.matches?.(':focus-visible') || (el.closest('#relics') && matchMedia(CINEMA).matches)) return;
+      if (!scroller.lenis || !el.matches?.(':focus-visible')) return;
       const r = el.getBoundingClientRect();
-      if (r.top < 90 || r.bottom > window.innerHeight - 40) scroller.lenis.scrollTo(el, { offset: -window.innerHeight / 3, duration: 0.6 });
+      if (r.top < 90 || r.bottom > window.innerHeight - 40) scroller.lenis.scrollTo(r.top + window.scrollY - window.innerHeight / 3, { duration: 0.6 });
     };
     document.addEventListener('focusin', onFocus);
     return () => document.removeEventListener('focusin', onFocus);
@@ -76,7 +81,7 @@ export default function StoryApp() {
         <Title ready={ready} />
         <BlankScreen />
         <Relics />
-        <HoldToBuild />
+        <PrintShop />
         <Journey />
         <Toolkit />
         <Hobbies />

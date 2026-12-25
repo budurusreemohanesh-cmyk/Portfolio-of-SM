@@ -18,13 +18,17 @@ export function goTo(id: string) {
   const el = document.getElementById(id);
   const target = el?.parentElement?.classList.contains('pin-spacer') ? el.parentElement : el;
   if (!target) return;
-  if (scroller.lenis) scroller.lenis.scrollTo(target, { duration: 1.6 });
+  // A number, not the element: Lenis would measure from its own remembered scroll, which can lag behind the page's.
+  if (scroller.lenis) scroller.lenis.scrollTo(target.getBoundingClientRect().top + window.scrollY, { duration: 1.6 });
   else target.scrollIntoView();
 }
 
 export const INK = '#12100e';
 export const PAPER = '#f1eada';
 export const CORAL = '#e8322b';
+/** The illustrators' kit: flat spot colours and the cream key line. */
+export const RED = CORAL, CYAN = '#19c6ff', SUN = '#ffd23f', DARK = '#141210';
+export const PEN = { stroke: 'var(--ink)', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
 export const LINKS = {
   github: 'https://github.com/budurusreemohanesh-cmyk',
@@ -38,7 +42,7 @@ export const CHAPTERS = [
   { id: 'title', label: 'Prologue' },
   { id: 'blank', label: 'The Blank Screen' },
   { id: 'relics', label: 'The Relics' },
-  { id: 'build', label: 'Hold to Build' },
+  { id: 'press', label: 'The Print Shop' },
   { id: 'journey', label: 'The Journey' },
   { id: 'toolkit', label: 'The Toolkit' },
   { id: 'hobbies', label: 'Off the Clock' },
@@ -122,13 +126,13 @@ export const ARCHIVE: ArchiveItem[] = [
   { title: 'This portfolio', kind: 'React · GSAP · Framer Motion' },
 ];
 
-export type JourneyItem = { year: string; title: string; org: string; text: string; size: 'wide' | 'tall' | 'sq' };
+export type JourneyItem = { year: string; title: string; org: string; text: string; size: 'wide' | 'tall' | 'sq'; art?: 'study' | 'stage' | 'poster' | 'night' | 'ship' };
 export const JOURNEY: JourneyItem[] = [
-  { year: '2023', title: 'B.Tech CSE (AI/ML)', org: 'SVCE Tirupati', text: 'He enrols, opens an editor, and starts asking how things work.', size: 'wide' },
-  { year: '2023', title: 'Event Coordinator', org: 'SVCE', text: 'Learns that shipping an event is shipping a product — deadlines, people, polish.', size: 'sq' },
-  { year: '2024', title: 'Design Lead', org: 'GDG On Campus', text: 'Becomes the one who decides how things look — posters, layouts, systems.', size: 'sq' },
-  { year: '2024', title: 'Smart India Hackathon', org: 'SIH + 1 national', text: 'Long nights, cold chai, one working demo.', size: 'sq' },
-  { year: '2026', title: 'Developer Intern · Completed', org: 'IIT Tirupati', text: 'Finishes his internship building for the web and Flutter — screens, state, data, shipped.', size: 'wide' },
+  { year: '2023', title: 'B.Tech CSE (AI/ML)', org: 'SVCE Tirupati', text: 'He enrols, opens an editor, and starts asking how things work.', size: 'wide', art: 'study' },
+  { year: '2023', title: 'Event Coordinator', org: 'SVCE', text: 'Learns that shipping an event is shipping a product — deadlines, people, polish.', size: 'sq', art: 'stage' },
+  { year: '2024', title: 'Design Lead', org: 'GDG On Campus', text: 'Becomes the one who decides how things look — posters, layouts, systems.', size: 'sq', art: 'poster' },
+  { year: '2024', title: 'Smart India Hackathon', org: 'SIH + 1 national', text: 'Long nights, cold chai, one working demo.', size: 'sq', art: 'night' },
+  { year: '2026', title: 'Developer Intern · Completed', org: 'IIT Tirupati', text: 'Finishes his internship building for the web and Flutter — screens, state, data, shipped.', size: 'wide', art: 'ship' },
 ];
 
 export type ToolGroup = { title: string; items: string[] };
@@ -157,11 +161,11 @@ export const PHONE = '(max-width: 767px) and (prefers-reduced-motion: no-prefere
 export function popIn(els: ArrayLike<Element>, from: gsap.TweenVars = {}) {
   const list = Array.from(els);
   if (!list.length) return;
-  gsap.set(list, { autoAlpha: 0 });
+  gsap.set(list, { opacity: 0 }); // not autoAlpha: hidden elements would be skipped by the Tab key
   ScrollTrigger.batch(list, {
     start: 'top 88%', end: 'max', once: true,
     onEnter: (batch) => gsap.fromTo(batch,
-      { autoAlpha: 0, y: 70, skewX: -12, scale: 0.9, ...from },
-      { autoAlpha: 1, x: 0, y: 0, skewX: 0, scale: 1, rotate: 0, duration: 0.75, ease: 'back.out(1.8)', stagger: 0.12, overwrite: true }),
+      { opacity: 0, y: 70, skewX: -12, scale: 0.9, ...from },
+      { opacity: 1, x: 0, y: 0, skewX: 0, scale: 1, rotate: 0, duration: 0.75, ease: 'back.out(1.8)', stagger: 0.12, overwrite: true }),
   });
 }

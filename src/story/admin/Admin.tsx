@@ -168,8 +168,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         )}
         {tab === 'Journey' && (
           <ListEditor<JourneyItem> items={c.journey} onChange={(v) => c.set('journey', v)} title={(j) => `${j.year} · ${j.title}`}
-            blank={() => ({ year: String(new Date().getFullYear()), title: 'New milestone', org: '', text: '', size: 'sq' })}
-            fields={[{ key: 'year', label: 'Year' }, { key: 'title', label: 'Title' }, { key: 'org', label: 'Organisation' }, { key: 'text', label: 'Caption', type: 'textarea' }, { key: 'size', label: 'Panel size', type: 'select', options: [['sq', 'Square'], ['wide', 'Wide'], ['tall', 'Tall']] }]} />
+            blank={() => ({ year: String(new Date().getFullYear()), title: 'New milestone', org: '', text: '', size: 'sq', art: 'poster' })}
+            fields={[{ key: 'year', label: 'Year' }, { key: 'title', label: 'Title' }, { key: 'org', label: 'Organisation' }, { key: 'text', label: 'Caption', type: 'textarea' }, { key: 'size', label: 'Panel size', type: 'select', options: [['sq', 'Square'], ['wide', 'Wide'], ['tall', 'Tall']] }, { key: 'art', label: 'Drawing', type: 'select', options: [['study', 'Gears and a question'], ['stage', 'Stage and crowd'], ['poster', 'Poster'], ['night', 'Clock, chai and laptop'], ['ship', 'Checklist and rocket']] }]} />
         )}
         {tab === 'Toolkit' && (
           <ListEditor<ToolGroup> items={c.toolkit} onChange={(v) => c.set('toolkit', v)} title={(t) => t.title}
