@@ -30,8 +30,8 @@ const projects = [
   },
   {
     title: "POS System",
-    category: "Flutter",
-    tags: ["Flutter", "Firebase", "Dart"],
+    category: "Frontend",
+    tags: ["React", "TypeScript", "Tailwind"],
     tagColor: "bg-neo-muted", 
     meshClass: "bg-[#10B981]",
     githubLink: "https://github.com/budurusreemohanesh-cmyk/eventpos",
@@ -54,17 +54,17 @@ const projects = [
     tags: ["Flutter", "Dart", "Riverpod", "GoRouter"],
     tagColor: "bg-neo-blue text-black", 
     meshClass: "bg-[#4ECDC4]",
-    githubLink: "https://github.com/budurusreemohanesh-cmyk/Security-application-.git",
+    githubLink: "#",
     liveLink: "#",
     image: lumiereImg
   },
   {
     title: "Multiplayer Bingo",
     category: "Frontend",
-    tags: ["Vanilla JS", "Firebase", "Realtime DB"],
+    tags: ["JavaScript", "Node.js", "Socket.IO"],
     tagColor: "bg-neo-green text-black", 
     meshClass: "bg-[#A8E6CF]",
-    githubLink: "#",
+    githubLink: "https://github.com/budurusreemohanesh-cmyk/B.I.N.G.O",
     liveLink: "https://b-i-n-g-o.onrender.com/",
     image: bingoImg
   }

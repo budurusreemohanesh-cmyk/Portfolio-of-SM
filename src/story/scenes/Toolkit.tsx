@@ -11,7 +11,7 @@ const SPRING = { type: 'spring', stiffness: 420, damping: 22 } as const;
 const BENTO = ['md:col-span-4 md:row-span-2 bg-[#2b0f0c]', 'md:col-span-2 md:row-span-2', 'md:col-span-2', 'md:col-span-2', 'md:col-span-2 bg-[var(--paper-2)]'];
 const INKS = [SUN, CYAN, RED];
 
-/** "Node.js" and "Node" are one tool, and "Firebase" covers "Firebase Realtime DB". */
+/** "Node.js" and "Node" are one tool, and a plain name covers a longer one ("Tailwind", "Tailwind CSS"). */
 const norm = (s: string) => s.toLowerCase().replace(/\.js$/, '');
 const covers = (used: string, tool: string) => used === tool || used.startsWith(`${tool} `);
 /** True of this site, but too long for its line in the archive list. */
@@ -30,7 +30,7 @@ function useBuilds() {
 export function Toolkit() {
   const TOOLKIT = useContent((s) => s.toolkit);
   const builds = useBuilds();
-  const [bench, setBench] = useState(['Flutter', 'Firebase']);
+  const [bench, setBench] = useState(['Flutter', 'Supabase']);
   const made = bench.length ? builds.filter((b) => bench.every((t) => b.uses.some((u) => covers(u, norm(t))))) : [];
   const toggle = (t: string) => setBench((b) => (b.includes(t) ? b.filter((x) => x !== t) : [...b, t].slice(-3))); // three fit; the oldest falls off
   const pitch = () => {
