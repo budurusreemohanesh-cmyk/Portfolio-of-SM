@@ -90,14 +90,14 @@ export function DesignProcess() {
   const [activeNote, setActiveNote] = useState<number>(0);
   const stickyNotes = [
     { text: '"The mobile checkout has too many steps and keeps failing."', author: "E-Commerce User" },
-    { text: '"I want to track my chit group contributions offline securely."', author: "Finance User" },
+    { text: '"I want my stock counts to stay right when the Wi-Fi drops."', author: "Stall Owner" },
     { text: '"It is hard to scan event tickets quickly when the internet drops."', author: "Gate Operator" }
   ];
 
   // Define Switch State
   const [problemIndex, setProblemIndex] = useState<number>(0);
   const [goalIndex, setGoalIndex] = useState<number>(0);
-  const problems = ["Slow ticket scanning", "Manual chit book bookkeeping", "High checkout drop-off"];
+  const problems = ["Slow ticket scanning", "Manual stock bookkeeping", "High checkout drop-off"];
   const goals = ["Instant offline verification", "Secure local sync engine", "One-click grid orders"];
 
   // Ideate concept randomizer

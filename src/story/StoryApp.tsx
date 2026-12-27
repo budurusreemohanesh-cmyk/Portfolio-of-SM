@@ -10,9 +10,9 @@ import { CHAPTERS, scroller } from './content';
 import { Chrome, Cursor, Preloader } from './ui';
 import { BlankScreen } from './scenes/Blank';
 import { Title } from './scenes/Prologue';
-import { PrintShop } from './scenes/Press';
+import { RoughDefs } from './ride';
 import { Relics } from './scenes/Work';
-import { Contact, Motto } from './scenes/Epilogue';
+import { Contact } from './scenes/Epilogue';
 import { Journey } from './scenes/Journey';
 import { Toolkit } from './scenes/Toolkit';
 import { Hobbies } from './scenes/Hobbies';
@@ -72,6 +72,7 @@ export default function StoryApp() {
     <MotionConfig reducedMotion="user">
     <div className="story">
       <HatchDefs />
+      <RoughDefs />
       <AnimatePresence>{!ready && <Preloader onDone={done} />}</AnimatePresence>
       <Cursor />
       <div className="grain" aria-hidden />
@@ -81,11 +82,9 @@ export default function StoryApp() {
         <Title ready={ready} />
         <BlankScreen />
         <Relics />
-        <PrintShop />
         <Journey />
         <Toolkit />
         <Hobbies />
-        <Motto />
         <Contact />
       </main>
 

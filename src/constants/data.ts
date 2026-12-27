@@ -45,22 +45,6 @@ export const PROJECTS: Project[] = [
     links: {},
     category: 'flutter',
     featured: false
-  },
-  {
-    id: 'chitfund',
-    title: 'Chit Fund Management System',
-    tagline: 'Management system for chit funds',
-    description: 'A robust mobile application for managing chit fund operations, members, and contributions with secure local storage.',
-    problem: 'Complex financial tracking and data privacy concerns for chit funds.',
-    solution: 'Implemented a secure and responsive mobile app using Flutter and Local Storage.',
-    techStack: ['Flutter', 'Dart', 'Local Storage'],
-    features: ['Member management', 'Offline support', 'Automated calculations'],
-    outcome: 'Simplified financial management with guaranteed data privacy.',
-    metrics: [{ label: 'Transactions', value: '10000+' }],
-    links: {},
-    image: '/images/chitfund.jpg',
-    category: 'flutter',
-    featured: false
   }
 ];
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import projectImg from '../assets/images/image.png';
-import chitFundImg from '../assets/images/chit_fund.png';
+import asciiImg from '../assets/images/ascii.webp';
 import lumiereImg from '../assets/images/lumiere.png';
 import bingoImg from '../assets/images/bingo.png';
 import posImg from '../assets/images/pos.png';
@@ -39,14 +39,13 @@ const projects = [
     image: posImg
   },
   {
-    title: "Chit Fund Management",
-    category: "Flutter",
-    tags: ["Flutter", "Dart", "Local Storage"],
+    title: "ASCII Art Generator",
+    category: "Full Stack",
+    tags: ["Python", "FastAPI", "React"],
     tagColor: "bg-neo-secondary", 
     meshClass: "bg-[#F59E0B]",
-    image: chitFundImg,
-    imageClass: "w-full h-full object-cover scale-[1.15] origin-bottom",
-    githubLink: "https://github.com/budurusreemohanesh-cmyk/Chits-Manage-",
+    image: asciiImg,
+    githubLink: "https://github.com/budurusreemohanesh-cmyk/ASCII-Art-Generator",
     liveLink: "#"
   },
   {
@@ -112,7 +111,7 @@ export function Projects() {
             <div key={index} className="group bg-white border-8 border-black shadow-neo-lg overflow-hidden flex flex-col hover:shadow-none hover:translate-y-2 transition-all">
               <div className={`aspect-video overflow-hidden border-b-8 border-black relative bg-neo-muted`}>
                 {project.image ? (
-                  <img src={project.image} alt={project.title} className={project.imageClass || "w-full h-full object-cover"} />
+                  <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
                 ) : (
                   <>
                     {/* Simulated Image placeholder */}

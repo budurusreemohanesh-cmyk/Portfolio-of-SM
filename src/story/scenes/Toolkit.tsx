@@ -40,11 +40,11 @@ export function Toolkit() {
 
   return (
     <section id="toolkit" className="isolate relative overflow-clip bg-[var(--paper)] pb-28 pt-20 md:pb-40 md:pt-28">
-      <Backdrop tone="lilac" />
+      <Backdrop tone="bench" />
       <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <Reveal><ChapterMark no="V" name="The toolkit" /></Reveal>
-        <Reveal delay={0.1}><h2 className="f-serif font-black uppercase leading-[0.85] text-[clamp(3rem,8vw,8rem)] mt-4"><Pop>What he</Pop><br /><Pop>builds</Pop> <span className="italic font-light normal-case"><Pop>with</Pop></span>.</h2></Reveal>
-        <Reveal delay={0.2}><p className="mt-6 text-lg opacity-80">Pick up to three tools and see what he made with them.</p></Reveal>
+        <Reveal><ChapterMark km={4} name="TOOLS" /></Reveal>
+        <Reveal delay={0.1}><h2 className="f-serif leading-[0.85] text-[clamp(3rem,8vw,8rem)] mt-4"><Pop>What I</Pop><br /><Pop>build with</Pop></h2></Reveal>
+        <Reveal delay={0.2}><p className="mt-6 text-lg opacity-80">Pick up to three and I'll show you what I made with them.</p></Reveal>
 
         <div className="mt-12 grid gap-4 md:grid-cols-6 md:auto-rows-[minmax(170px,auto)]">
           {TOOLKIT.map((t, i) => (
@@ -73,7 +73,7 @@ export function Toolkit() {
         </div>
 
         {/* the bench stays in reach while the cards scroll by */}
-        <div className="sticky bottom-3 z-20 mt-6 border-2 border-[var(--ink)] bg-[#0e0d0c] p-4 shadow-[-5px_-4px_0_var(--cyan),6px_6px_0_var(--magenta)] md:bottom-[76px] md:flex md:min-h-[92px] md:items-center md:gap-8 md:px-6">
+        <div className="sticky bottom-3 z-20 mt-6 border-2 border-[var(--ink)] bg-[#0e0d0c] p-4 md:bottom-[76px] md:flex md:min-h-[92px] md:items-center md:gap-8 md:px-6">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
             <span className="t-label mr-1 opacity-60 max-md:sr-only">On the bench</span>
             <AnimatePresence mode="popLayout" initial={false}>
@@ -97,7 +97,7 @@ export function Toolkit() {
                   className="border-2 border-[#12100e] bg-[var(--sun)] px-3 pb-1.5 pt-1 f-serif text-lg font-black text-[#12100e]">{m.title}</motion.button>
               ))}
             </AnimatePresence>
-            {bench.length > 0 && !made.length && <button type="button" onClick={pitch} className="border-2 border-[#12100e] bg-[var(--coral)] px-3 py-1.5 font-semibold text-[#12100e]">Pitch it to him</button>}
+            {bench.length > 0 && !made.length && <button type="button" onClick={pitch} className="border-2 border-[#12100e] bg-[var(--coral)] px-3 py-1.5 font-semibold text-[#12100e]">Pitch it to me</button>}
           </div>
         </div>
       </div>
@@ -129,7 +129,7 @@ function VelocityMarquee() {
     <div className="mt-24 border-y-2 border-[var(--ink)] py-5 overflow-hidden" aria-hidden>
       <motion.div ref={row} className="flex w-max gap-10 whitespace-nowrap" style={{ x, skewX: skew }}>
         {words.map((w, i) => (
-          <span key={i} className={`f-serif font-black uppercase text-[clamp(3rem,7vw,6.5rem)] leading-none ${i % 2 ? 'outline-text' : ''}`}>
+          <span key={i} className={`f-serif  text-[clamp(3rem,7vw,6.5rem)] leading-none ${i % 2 ? 'outline-text' : ''}`}>
             {w} <span className="t-coral not-italic">✦</span>
           </span>
         ))}

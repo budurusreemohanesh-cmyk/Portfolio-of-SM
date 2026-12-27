@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Backdrop, Clouds, Disc, Hill } from '../art';
+import { Clouds, Disc, Hill, PrintBackdrop } from '../art';
 import { SplitChars } from '../ui';
 import { CINEMA, PHONE } from '../content';
 
@@ -46,18 +46,18 @@ export function Title({ ready }: { ready: boolean }) {
   }, { scope: root, dependencies: [ready] });
 
   return (
-    <section id="title" ref={root} className="isolate relative h-[100svh] overflow-hidden bg-[var(--paper)]">
-      <Backdrop tone="dawn" />
-      <Disc className="l-disc absolute left-1/2 top-[8%] md:top-[-6%] w-[min(92vw,840px)] md:w-[min(69vw,840px)] -translate-x-1/2 origin-center" />
+    <section id="title" ref={root} className="opening isolate relative h-[100svh] overflow-hidden bg-[var(--paper)]">
+      <PrintBackdrop />
+      <Disc className="l-disc absolute left-1/2 top-[8%] md:top-[-6%] md:portrait:top-[17%] w-[min(92vw,840px)] md:w-[min(69vw,840px)] -translate-x-1/2 origin-center" />
       <Hill layer="back" fill="url(#h-mag)" className="l-back absolute bottom-[14%] left-0 w-full h-[34vh] origin-bottom" />
       <Hill layer="mid" fill="url(#h-cyan)" className="l-mid absolute bottom-[6%] left-0 w-full h-[30vh] origin-bottom" />
       <Hill layer="front" fill="url(#h-light)" className="l-front absolute -bottom-[2%] left-0 w-full h-[26vh] origin-bottom" />
-      <Clouds className="l-clouds absolute -bottom-[2%] left-0 w-full h-[20vh]" />
+      <Clouds className="l-clouds overflow-visible absolute -bottom-[2%] left-0 w-full h-[20vh]" />
 
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center px-4 -mt-[6vh]">
-        <h1 className="f-serif font-black uppercase leading-[0.82] tracking-[-0.02em] text-[clamp(2.4rem,11.5vw,14rem)]">
-          <span className="title-row block overflow-hidden pb-[0.04em]"><SplitChars text="Sree" /></span>
-          <span className="title-row block overflow-hidden pb-[0.04em]"><SplitChars text="Mohanesh" /></span>
+        <h1 className="f-serif font-black uppercase leading-[0.82] tracking-[-0.02em] text-[clamp(2.4rem,15vw,14rem)] md:text-[clamp(2.4rem,12.4vw,14rem)]">
+          <span className="title-row -mt-[0.16em] block overflow-hidden pb-[0.05em] pt-[0.16em]"><SplitChars text="Sree" /></span>
+          <span className="title-row -mt-[0.16em] block overflow-hidden pb-[0.05em] pt-[0.16em]"><SplitChars text="Mohanesh" /></span>
         </h1>
         <p className="title-fade f-serif italic text-[clamp(1.1rem,2.2vw,1.8rem)] mt-5 bg-[var(--paper)] px-3">
           a creator, built <span className="t-coral">line by line</span>.

@@ -33,13 +33,13 @@ export function Relics() {
 
   return (
     <section id="relics" ref={root} className="relics isolate relative overflow-clip bg-[var(--paper)] pt-28 md:pt-36">
-      <Backdrop tone="lemon" />
+      <Backdrop tone="work" />
       <div className="relics-intro flex flex-col gap-6 px-6 pb-10 md:px-[4vw]">
-        <ChapterMark no="II" name="The relics" />
-        <h2 className="f-serif font-black uppercase leading-[0.85] text-[clamp(3rem,8vw,8.5rem)]">
-          <Pop>{`${COUNT[RELICS.length] ?? RELICS.length} things`}</Pop><br /><Pop>he built.</Pop>
+        <ChapterMark km={2} name="WORK" />
+        <h2 className="f-serif leading-[0.85] text-[clamp(3rem,8vw,8.5rem)]">
+          <Pop>{`${COUNT[RELICS.length] ?? RELICS.length} things`}</Pop><br /><Pop>I built</Pop>
         </h2>
-        <p className="caption">Each one began as a problem someone actually had. Each one <b>still glows</b>. Play with them here, or open one for the full story.</p>
+        <p className="caption">Each one started with a real problem. <b>Play with them</b> right here, or open one to read how I made it.</p>
       </div>
 
       <div className="grid md:grid-cols-2">
@@ -85,7 +85,7 @@ function RelicPanel({ relic, i, onOpen }: { relic: Relic; i: number; onOpen: () 
   const rx = useSpring(0, { stiffness: 150, damping: 15 });
   const ry = useSpring(0, { stiffness: 150, damping: 15 });
   return (
-    <div id={`relic-${relic.id}`} className="relic-wrap relative flex shrink-0 flex-col items-center px-6 pb-20 pt-[var(--line)] md:pb-24">
+    <div id={`relic-${relic.id}`} className="relic-wrap relative md:last:odd:col-span-2 flex shrink-0 flex-col items-center px-6 pb-20 pt-[var(--line)] md:pb-24">
       <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="absolute inset-x-0 top-[calc(var(--line)-22px)] h-6 w-full" aria-hidden>
         <path d="M0,2 Q50,30 100,2" fill="none" stroke="var(--ink)" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
       </svg>
@@ -100,7 +100,7 @@ function RelicPanel({ relic, i, onOpen }: { relic: Relic; i: number; onOpen: () 
         onPointerLeave={() => { rx.set(0); ry.set(0); }}
       >
         <Peg className="left-[14%]" /><Peg className="right-[14%]" />
-        <motion.div style={{ rotateX: rx, rotateY: ry }} className="panel !shadow-[-6px_-5px_0_var(--cyan),8px_8px_0_var(--magenta)]">
+        <motion.div style={{ rotateX: rx, rotateY: ry }} className="panel">
           <motion.div layoutId={`img-${relic.id}`} className="aspect-[16/10] overflow-hidden border-b-2 border-[var(--ink)] bg-[var(--coral)]">
             <Demo id={relic.id} fallback={<img src={imageSrc(relic.image)} alt={`${relic.title} screenshot`} className="h-full w-full object-cover object-top" loading="lazy" />} />
           </motion.div>
@@ -157,7 +157,7 @@ function CaseStudy({ relic, onClose, onNext }: { relic: Relic | null; onClose: (
           transition={{ duration: 0.35 }}
           role="dialog" aria-modal="true" aria-label={relic.title}
         >
-          <div className="pointer-events-none fixed inset-0 -z-10"><Backdrop tone="sky" /></div>
+          <div className="pointer-events-none fixed inset-0 -z-10"><Backdrop tone="dark" /></div>
           <button onClick={onClose} data-cursor="Close" className="fixed right-5 top-5 z-10 grid h-12 w-12 place-items-center rounded-full border-2 border-[var(--ink)] bg-[var(--paper)] hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors" aria-label="Close">
             <X size={20} />
           </button>
@@ -166,7 +166,7 @@ function CaseStudy({ relic, onClose, onNext }: { relic: Relic | null; onClose: (
               <span className="f-serif italic text-5xl t-coral">{relic.no}</span>
               <span className="t-label">{relic.kind}</span>
             </div>
-            <h2 className="f-serif font-black uppercase leading-[0.85] text-[clamp(2.2rem,9vw,8rem)] mt-2 overflow-hidden break-words">
+            <h2 className="f-serif leading-[0.85] text-[clamp(2.2rem,9vw,8rem)] mt-2 overflow-hidden break-words">
               <motion.span className="block" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1], delay: 0.15 }}>
                 {relic.title}
               </motion.span>
@@ -209,8 +209,8 @@ function CaseStudy({ relic, onClose, onNext }: { relic: Relic | null; onClose: (
               </div>
               {next && (
                 <button onClick={() => onNext(next)} data-cursor="Next" className="group mt-24 w-full border-t-2 border-[var(--ink)] pt-6 text-left">
-                  <span className="t-label">Next relic — {next.no}</span>
-                  <span className="f-serif block font-black uppercase text-[clamp(2.4rem,7vw,6rem)] leading-none mt-2 group-hover:italic group-hover:text-[var(--coral)] transition-all">{next.title} →</span>
+                  <span className="t-label">Next: {next.no}</span>
+                  <span className="f-serif block  text-[clamp(2.4rem,7vw,6rem)] leading-none mt-2 group-hover:italic group-hover:text-[var(--coral)] transition-all">{next.title} →</span>
                 </button>
               )}
             </motion.div>

@@ -1,49 +1,20 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { animate, AnimatePresence, motion, useMotionValue, useScroll, useSpring } from 'framer-motion';
-import { Emblem } from './art';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { animate, motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
+import { Stone, Triumph } from './ride';
 import { CHAPTERS, goTo } from './content';
 
 const EASE = [0.76, 0, 0.24, 1] as const;
 
-/* ───────── Preloader: seal draws, counter runs, curtain lifts ───────── */
+/* ───────── Preloader: the kilometre stones count down to Tirupati ───────── */
 export function Preloader({ onDone }: { onDone: () => void }) {
-  const [n, setN] = useState(0);
+  const [km, setKm] = useState(42);
   useEffect(() => {
-    const ctl = animate(0, 100, {
-      duration: 2.1,
-      ease: [0.6, 0, 0.3, 1],
-      onUpdate: (v) => setN(Math.round(v)),
-      onComplete: () => {
-        document.fonts.ready.then(() => setTimeout(onDone, 250));
-      },
-    });
+    const ctl = animate(42, 0, { duration: 1.5, ease: [0.3, 0, 0.3, 1], onUpdate: (v) => setKm(Math.round(v)), onComplete: () => { document.fonts.ready.then(() => setTimeout(onDone, 250)); } });
     return () => ctl.stop();
   }, [onDone]);
-
   return (
-    <motion.div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--paper)] text-[var(--ink)]"
-      exit={{ clipPath: 'inset(0 0 100% 0)' }}
-      initial={{ clipPath: 'inset(0 0 0% 0)' }}
-      transition={{ duration: 1.1, ease: EASE }}
-    >
-      <div className="relative">
-        <motion.div animate={{ rotate: 360 }} transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}>
-          <Emblem size={220} />
-        </motion.div>
-        <svg viewBox="0 0 200 200" className="absolute inset-0" aria-hidden>
-          <text x="97" y="130" textAnchor="middle" fontSize="92" fontStyle="italic" className="f-serif draw-s draw-c">S</text>
-          <text x="103" y="126" textAnchor="middle" fontSize="92" fontStyle="italic" className="f-serif draw-s draw-r">S</text>
-          <text x="100" y="128" textAnchor="middle" fontSize="92" fontStyle="italic" className="f-serif draw-s">S</text>
-        </svg>
-      </div>
-      <div className="absolute bottom-10 left-8 right-8 flex items-end justify-between">
-        <span className="t-label opacity-60">A story in nine chapters</span>
-        <span className="f-serif text-[clamp(3rem,8vw,6rem)] leading-none tabular-nums [text-shadow:-3px_2px_0_var(--cyan),3px_-2px_0_var(--coral)]">{String(n).padStart(3, '0')}</span>
-      </div>
-      <div className="absolute bottom-6 left-8 right-8 h-px bg-[rgba(241,234,218,0.2)]">
-        <div className="h-full bg-[var(--coral)]" style={{ width: `${n}%` }} />
-      </div>
+    <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0c0b0a]" exit={{ y: '-100%' }} transition={{ duration: 0.8, ease: EASE }}>
+      <Stone km={km} name="TIRUPATI" className="w-[min(46vw,210px)]" />
     </motion.div>
   );
 }
@@ -116,60 +87,44 @@ export function Cursor() {
   );
 }
 
-/* ───────── Fixed chrome: nav, chapter tag, progress ───────── */
+/* ───────── Fixed chrome: name, nav, and the road along the bottom that the bike rides as you scroll ───────── */
 export function Chrome({ chapter }: { chapter: number }) {
-  const { scrollYProgress } = useScroll();
-  const ch = CHAPTERS[chapter];
+  const { scrollYProgress, scrollY } = useScroll();
+  const x = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
+  const left = useTransform(x, (v) => `calc(${v * 100}% - ${v * 46}px)`);
+  const spin = useTransform(scrollY, (v) => `rotate(${(v * 0.6) % 360})`);
+  const opacity = useTransform(() => Math.min(1, Math.max(0, (scrollY.get() - 500) / 400)) * Math.min(1, Math.max(0, (0.965 - scrollYProgress.get()) / 0.02))); // gone at the top, and again where the big bike is parked
+  const wheels = useRef<(SVGGElement | null)[]>([]);
+  useMotionValueEvent(spin, 'change', (v) => { if (window.innerWidth > 767) wheels.current.forEach((g) => g?.setAttribute('transform', v)); }); // too small to see on a phone
+  const [back, setBack] = useState(false);
+  useMotionValueEvent(scrollY, 'change', (v) => { const d = v - (scrollY.getPrevious() ?? v); if (Math.abs(d) > 4) setBack(d < 0); });
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-[80] flex items-center justify-between p-4 md:p-7 pointer-events-none text-[var(--ink)]">
-        <button className="pointer-events-auto flex items-center gap-3" onClick={() => goTo('title')} data-cursor="" aria-label="Sree Mohanesh — back to the top">
-          <span aria-hidden className="grid h-10 w-10 place-items-center border-2 border-[#0e0d0c] bg-[var(--coral)] shadow-[3px_3px_0_var(--cyan)] f-serif italic font-black text-[17px] tracking-[-0.06em] text-[var(--ink)] [text-shadow:1.5px_1.5px_0_#0e0d0c]">SM</span>
-          <span className="f-serif italic text-lg leading-none hidden sm:block bg-[#0e0d0c] px-2 py-1">Sree Mohanesh</span>
-        </button>
-        <nav className="pointer-events-auto flex border border-[var(--ink)] bg-[#0e0d0c] shadow-[3px_3px_0_var(--coral)] t-label">
-          {[['relics', 'Work'], ['journey', 'Story'], ['contact', 'Contact']].map(([id, l]) => (
-            <button key={id} className="px-3 py-2 md:px-4 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-colors" onClick={() => goTo(id)}>{l}</button>
+      <header className="fixed top-0 inset-x-0 z-[80] flex items-center justify-between p-4 md:p-6 pointer-events-none text-[var(--ink)]">
+        <button className="f-serif pointer-events-auto bg-[#0c0b0a] px-3 pb-1.5 pt-2 text-xl leading-none" onClick={() => goTo('title')} data-cursor="" aria-label="Sree Mohanesh, back to the top">Sree<span className="hidden sm:inline"> Mohanesh</span></button>
+        <nav className="pointer-events-auto flex bg-[#0c0b0a] t-label">
+          {[['relics', 'Work'], ['journey', 'Story'], ['contact', 'Say hi']].map(([id, l]) => (
+            <button key={id} aria-current={CHAPTERS[chapter].id === id || undefined} className="px-3 py-2.5 transition-colors hover:text-[var(--sun)] aria-[current]:text-[var(--sun)] md:px-4" onClick={() => goTo(id)}>{l}</button>
           ))}
         </nav>
       </header>
 
-      <div className="fixed bottom-5 left-5 md:bottom-7 md:left-7 z-[80] hidden md:block border border-[var(--ink)] bg-[#0e0d0c] px-2.5 py-1.5 text-[var(--ink)] shadow-[3px_3px_0_var(--coral)] pointer-events-none overflow-hidden">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={chapter}
-            className="t-label"
-            initial={{ y: '110%' }} animate={{ y: 0 }} exit={{ y: '-110%' }}
-            transition={{ duration: 0.45, ease: EASE }}
-          >
-            Ch. {String(chapter).padStart(2, '0')} — {ch.label}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      <div className="fixed right-3 top-1/2 -translate-y-1/2 z-[80] h-32 w-px bg-[rgba(241,234,218,0.25)] mix-blend-difference hidden md:block">
-        <motion.div className="w-full h-full bg-[var(--ink)] origin-top" style={{ scaleY: scrollYProgress }} />
-      </div>
+      <motion.div className="pointer-events-none fixed inset-x-0 bottom-0 z-[80] h-10" style={{ opacity }} aria-hidden>
+        <div className="absolute inset-x-0 bottom-0 h-[7px] border-t-2 border-[#12100e] bg-[#3b3029]"><div className="mt-[1.5px] h-[1.5px] bg-[repeating-linear-gradient(90deg,#f1eada_0_14px,transparent_14px_26px)] opacity-70" /></div>
+        <motion.div className="absolute bottom-[4px] w-[46px]" style={{ left }}>
+          <svg viewBox="40 40 740 404" className="block w-full overflow-visible" style={{ transform: back ? 'scaleX(-1)' : undefined }}><Triumph wheel={(i) => ({ ref: (g) => { wheels.current[i] = g; } })} /></svg>
+        </motion.div>
+      </motion.div>
     </>
   );
 }
 
-/* Chapter opening: the numeral is stamped onto the page, and stamps again when you touch it. */
-export function ChapterMark({ no, name, className = '' }: { no: string; name: string; className?: string }) {
-  const [hit, setHit] = useState(0);
+/* Chapter opening: a kilometre stone at the side of the road. */
+export function ChapterMark({ km, name }: { km: number; name: string }) {
   return (
-    <span className={`t-label inline-flex items-center gap-4 ${className}`} onPointerEnter={() => setHit((n) => n + 1)}>
-      <span className="relative grid h-14 w-14 shrink-0 place-items-center" aria-hidden>
-        <motion.svg key={`b${hit}`} viewBox="-60 -60 120 120" className="absolute -inset-7" initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: [0, 1, 1, 0], scale: 1.15 }} viewport={{ once: true }} transition={{ duration: 0.55, delay: 0.22 }}>
-          {Array.from({ length: 12 }, (_, i) => <path key={i} d="M0,-37 V-52" transform={`rotate(${i * 30 + 8})`} stroke={i % 2 ? 'var(--sun)' : 'var(--ink)'} strokeWidth="4" strokeLinecap="round" />)}
-        </motion.svg>
-        <motion.span key={hit} className="grid h-full w-full place-items-center border-2 border-[#0e0d0c] bg-[var(--coral)] shadow-[4px_4px_0_var(--cyan)] f-serif text-2xl font-black italic tracking-[-0.04em] text-[var(--ink)] [text-shadow:2px_2px_0_#0e0d0c]"
-          initial={{ scale: hit ? 1.7 : 3, rotate: 18, opacity: 0 }} whileInView={{ scale: 1, rotate: -7, opacity: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 520, damping: 22, delay: hit ? 0 : 0.15 }}>
-          {no}
-        </motion.span>
-      </span>
-      <span><span className="sr-only">Chapter {no} — </span>{name}</span>
-    </span>
+    <motion.span className="inline-block origin-bottom" initial={{ rotate: -14, y: 30, opacity: 0 }} whileInView={{ rotate: -2, y: 0, opacity: 1 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
+      <Stone km={km} name={name} className="h-auto w-[92px] md:w-[112px]" /><span className="sr-only">Chapter {km}</span>
+    </motion.span>
   );
 }
 

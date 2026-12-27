@@ -242,7 +242,7 @@ function ListEditor<T extends object>({ items, onChange, fields, blank, title }:
 
 function Card({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
   return (
-    <section className="border-2 border-[var(--ink)] bg-[#141210] p-5 shadow-[-4px_-3px_0_var(--cyan),5px_5px_0_var(--coral)]">
+    <section className="border-2 border-[var(--ink)] bg-[#141210] p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h2 className="f-serif font-black text-2xl">{title}</h2>
         {actions && <div className="flex gap-2">{actions}</div>}

@@ -24,27 +24,6 @@ export function HatchDefs() {
   );
 }
 
-/** Seal used by the preloader + nav. */
-export function Emblem({ size = 220, style }: { size?: number; style?: CSSProperties }) {
-  const rays = Array.from({ length: 36 }, (_, i) => i * 10);
-  return (
-    <svg viewBox="0 0 200 200" width={size} height={size} style={style} aria-hidden>
-      <defs>
-        <path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
-      </defs>
-      <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="1.2" />
-      <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" strokeWidth="0.6" />
-      <text fontSize="8.4" letterSpacing="3.2" fill="currentColor" style={{ fontFamily: 'Inter', fontWeight: 600 }}>
-        <textPath href="#ring">BUDURU SREE MOHANESH · BUILT LINE BY LINE · EST. 2023 ·</textPath>
-      </text>
-      <circle cx="100" cy="100" r="66" fill="none" stroke="currentColor" strokeWidth="0.8" />
-      {rays.map((a) => (
-        <line key={a} x1="100" y1="40" x2="100" y2="46" stroke="currentColor" strokeWidth="0.8" transform={`rotate(${a} 100 100)`} />
-      ))}
-    </svg>
-  );
-}
-
 /** Rolling engraved hills — each layer is its own SVG so it can parallax. */
 export function Hill({ layer, fill, className, style }: { layer: keyof typeof HILLS; fill: string; className?: string; style?: CSSProperties }) {
   const d = HILLS[layer];
@@ -137,161 +116,19 @@ export function Figure({ className, style }: { className?: string; style?: CSSPr
   );
 }
 
-/** Comic backdrop, printed flat: spot colours, speed lines, stepped halftone, misprinted halo, glitch bands. */
-export type Tone = 'dawn' | 'lemon' | 'sky' | 'lilac' | 'sunset' | 'night' | 'violet';
-export function Backdrop({ tone }: { tone: Tone }) {
+/** The opening's printed sky: speed lines, stepped dots, a halo and a flicker. Only the opening has this. */
+export function PrintBackdrop() {
   return (
-    <div className={`sv-bg sv-${tone}`} aria-hidden>
+    <div className="sv-print" aria-hidden>
       <i className="sv-lines" /><i className="sv-dots sv-d1" /><i className="sv-dots sv-d2" /><i className="sv-dots sv-d3" /><i className="sv-ring" /><i className="sv-glitch" />
     </div>
   );
 }
 
-/** Sree as an anime-style ink character (original drawing, not traced from a photo). */
-const SKIN = '#86553a';
-const SKIN_SH = '#633c27';
-const BEARD = '#2a1a12';
-const SHIRT = '#5d7891';
-const SHIRT_SH = '#465f77';
-const INK = '#12100e';
-const PAPER = '#f1eada';
-const GOLD = '#d9a441';
-const CYAN = '#19c6ff';
-const MAGENTA = '#e8322b';
-
-export function Portrait({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 300 360" className={className} preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrated portrait of Sree">
-      <defs>
-        <clipPath id="eye-l"><path d="M117,147 C122,140 136,139 143,146 C138,153 123,154 117,147Z" /></clipPath>
-        <clipPath id="eye-r"><path d="M183,147 C178,140 164,139 157,146 C162,153 177,154 183,147Z" /></clipPath>
-        <pattern id="dots-ink" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="3.5" cy="3.5" r="1.7" fill={INK} /></pattern>
-        <pattern id="dots-mag" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.25" cy="2.25" r="1.05" fill={MAGENTA} /></pattern>
-        <pattern id="dots-cyan" width="4.5" height="4.5" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="2.25" cy="2.25" r="1.1" fill={CYAN} /></pattern>
-        <filter id="solid-cyan"><feFlood floodColor={CYAN} /><feComposite in2="SourceAlpha" operator="in" /></filter>
-        <filter id="solid-mag"><feFlood floodColor={MAGENTA} /><feComposite in2="SourceAlpha" operator="in" /></filter>
-
-        <g id="sree-char">
-      {/* shirt body */}
-      <path d="M26,360 C30,302 62,274 108,260 L132,254 L168,254 L192,260 C238,274 270,302 274,360Z" fill={SHIRT} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-      <path d="M212,270 C242,286 266,314 270,360 L226,360 C224,322 216,294 202,276Z" fill={SHIRT_SH} />
-      <path d="M212,270 C242,286 266,314 270,360 L226,360 C224,322 216,294 202,276Z" fill="url(#dots-cyan)" opacity="0.7" />
-      <path d="M86,268 C66,284 50,310 46,360 L56,360 C60,322 72,294 94,276Z" fill={PAPER} opacity="0.14" />
-      <path d="M78,300 C74,320 72,340 72,360 M222,300 C226,320 228,340 228,360" fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="4 5" opacity="0.5" />
-
-      {/* neck + open V of the shirt */}
-      <path d="M128,204 L128,256 L150,304 L172,256 L172,204Z" fill={SKIN} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M128,214 C138,236 162,236 172,214 L172,240 C162,250 138,250 128,240Z" fill={SKIN_SH} />
-      <path d="M128,214 C138,236 162,236 172,214 L172,240 C162,250 138,250 128,240Z" fill="url(#h-dense)" opacity="0.4" />
-      {/* thin gold chain */}
-      <path d="M133,244 C138,266 145,286 150,296 C155,286 162,266 167,244" fill="none" stroke={GOLD} strokeWidth="1.8" strokeLinecap="round" />
-
-      {/* band (mandarin) collar, open at the front */}
-      <path d="M110,262 C114,248 124,242 132,244 L150,304 C134,292 120,278 110,262Z" fill={SHIRT} stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
-      <path d="M190,262 C186,248 176,242 168,244 L150,304 C166,292 180,278 190,262Z" fill={SHIRT_SH} stroke={INK} strokeWidth="2.8" strokeLinejoin="round" />
-      {/* placket + buttons */}
-      <path d="M150,304 L150,360" stroke={INK} strokeWidth="2" />
-      <path d="M156,304 L156,360" stroke={INK} strokeWidth="1" opacity="0.4" />
-      {[318, 344].map((y) => (
-        <g key={y}><circle cx="153" cy={y} r="4.2" fill="#2b3440" stroke={INK} strokeWidth="1" /><circle cx="152" cy={y - 1.3} r="1.2" fill={PAPER} opacity="0.7" /></g>
-      ))}
-      <path d="M196,322 L208,322" stroke={INK} strokeWidth="4" strokeLinecap="round" />
-      <path d="M197,321.4 L207,321.4" stroke={PAPER} strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
-
-      {/* head, slightly tilted */}
-      <g transform="rotate(-3 150 230)">
-        {/* ears */}
-        <path d="M106,134 C94,130 89,148 93,158 C96,168 103,171 109,166" fill={SKIN} stroke={INK} strokeWidth="2.5" />
-        <path d="M194,134 C206,130 211,148 207,158 C204,168 197,171 191,166" fill={SKIN} stroke={INK} strokeWidth="2.5" />
-        <path d="M99,146 C97,152 99,158 103,160 M201,146 C203,152 201,158 197,160" fill="none" stroke={INK} strokeWidth="1.5" opacity="0.6" />
-
-        {/* face — fuller jaw */}
-        <path d="M104,116 C102,150 106,184 120,208 C130,224 142,234 150,235 C158,234 170,224 180,208 C194,184 198,150 196,116 C192,82 172,68 150,68 C128,68 108,82 104,116Z" fill={SKIN} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-        <path d="M182,120 C194,150 190,190 172,214 C180,188 184,158 176,124Z" fill={SKIN_SH} />
-        {/* comic shading: halftone + cross-hatch in the shadow */}
-        <path d="M182,120 C194,150 190,190 172,214 C180,188 184,158 176,124Z" fill="url(#dots-mag)" opacity="0.55" />
-        <path d="M184,126 C192,152 189,184 176,206 C181,184 184,160 179,130Z" fill="url(#h-dense)" opacity="0.45" />
-        <path d="M110,150 C112,170 116,182 122,192 C117,176 114,164 113,150Z" fill="url(#h-mid)" opacity="0.35" />
-        {/* cheek halftone blush */}
-        <circle cx="122" cy="170" r="9" fill="url(#dots-mag)" opacity="0.45" />
-        <circle cx="178" cy="170" r="9" fill="url(#dots-mag)" opacity="0.45" />
-
-        {/* short boxed beard along the jaw + chin, with stubble texture */}
-        <path d="M108,164 C110,190 122,214 138,228 C144,233 148,235 150,235 C152,235 156,233 162,228 C178,214 190,190 192,164 C186,184 178,200 166,210 C160,206 156,205 150,205 C144,205 140,206 134,210 C122,200 114,184 108,164Z" fill={BEARD} opacity="0.62" />
-        <path d="M108,164 C110,190 122,214 138,228 C144,233 148,235 150,235 C152,235 156,233 162,228 C178,214 190,190 192,164 C186,184 178,200 166,210 C160,206 156,205 150,205 C144,205 140,206 134,210 C122,200 114,184 108,164Z" fill="url(#h-mid)" opacity="0.18" />
-
-        {/* brows — thick, fairly straight */}
-        <path d="M114,131 C122,126 135,125 143,128" fill="none" stroke={INK} strokeWidth="5.5" strokeLinecap="round" />
-        <path d="M157,128 C165,125 178,126 186,131" fill="none" stroke={INK} strokeWidth="5.5" strokeLinecap="round" />
-
-        {/* almond eyes, smiling squint */}
-        {[{ id: 'eye-l', cx: 130, shape: 'M117,147 C122,140 136,139 143,146 C138,153 123,154 117,147Z', lid: 'M115,147 C121,138 137,137 144,145', low: 'M121,156 C127,159 134,159 139,156' },
-          { id: 'eye-r', cx: 170, shape: 'M183,147 C178,140 164,139 157,146 C162,153 177,154 183,147Z', lid: 'M185,147 C179,138 163,137 156,145', low: 'M179,156 C173,159 166,159 161,156' }].map((e) => (
-          <g key={e.id}>
-            <path d={e.shape} fill={PAPER} />
-            <g clipPath={`url(#${e.id})`}><g className="sv-look">
-              <circle cx={e.cx} cy="147" r="6.8" fill="#2e1b11" />
-              <circle cx={e.cx} cy="147" r="3.4" fill={INK} />
-              <circle cx={e.cx + 2.6} cy="144" r="2.3" fill={PAPER} />
-              <circle cx={e.cx - 2.6} cy="150.4" r="0.9" fill={PAPER} opacity="0.8" />
-            </g></g>
-            {e.id === 'eye-r' && <path className="sv-wink" d="M184,148 C178,137 163,137 156,146 C162,155 178,156 184,148Z" fill={SKIN} />}
-            <path className={e.id === 'eye-r' ? 'sv-lid' : undefined} d={e.lid} fill="none" stroke={INK} strokeWidth="3.6" strokeLinecap="round" />
-            <path d={e.low} fill="none" stroke={INK} strokeWidth="1.2" strokeLinecap="round" opacity="0.55" />
-          </g>
-        ))}
-
-        {/* broad, rounded nose */}
-        <path d="M151,150 C151,162 148,169 141,173 C138,177 141,182 147,181 C149,184 153,184 155,181 C161,182 164,177 160,173 C155,169 153,162 153,154" fill="none" stroke={INK} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M155,160 C158,168 163,173 160,178 C157,181 156,181 155,181Z" fill={SKIN_SH} opacity="0.85" />
-        <ellipse cx="145.5" cy="178.5" rx="2.2" ry="1.3" fill={INK} opacity="0.7" />
-        <ellipse cx="156.5" cy="178.5" rx="2.2" ry="1.3" fill={INK} opacity="0.7" />
-
-        {/* thin moustache */}
-        <path d="M132,191 C139,185 146,185 150,188 C154,185 162,185 169,190 C161,190 155,191 150,192 C145,191 139,191 132,191Z" fill={BEARD} opacity="0.8" />
-
-        {/* lopsided closed smile — lifts on one side */}
-        <path d="M134,195 C142,204 158,204 170,191" fill="none" stroke={INK} strokeWidth="2.8" strokeLinecap="round" />
-        <path d="M139,200 C147,209 160,207 166,197 C158,204 147,205 139,200Z" fill="#6e3a2b" />
-        <path d="M126,186 C124,193 127,199 131,202 M174,184 C177,190 176,196 172,199" fill="none" stroke={SKIN_SH} strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M169,192 L173,188" stroke={INK} strokeWidth="2" strokeLinecap="round" />
-        <path d="M132,193 L135,196" stroke={INK} strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
-
-        {/* faded short sides */}
-        <path d="M103,128 C100,140 101,150 104,158 L109,152 C107,144 107,135 108,126Z" fill="#3a3632" />
-        <path d="M197,130 C200,142 199,150 196,158 L191,152 C193,144 193,136 192,128Z" fill="#3a3632" />
-        {/* thick hair swept up and across */}
-        <path d="M103,132 C95,108 97,82 110,66 C123,48 146,36 170,38 C193,40 211,55 212,76 C213,90 207,99 200,103 C202,114 200,124 197,134 C195,120 191,110 185,104 C191,100 193,93 189,89 C177,85 162,87 150,93 C138,99 124,103 111,105 C107,113 105,122 103,132Z" fill={INK} stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-        {/* fringe lock dipping onto the forehead */}
-        <path d="M111,105 C117,112 126,114 133,111 C127,107 123,103 122,99Z" fill={INK} />
-        {/* strand direction + shine */}
-        <path d="M113,98 C126,78 150,62 184,60 M122,88 C140,68 166,56 198,64 M138,94 C156,80 178,76 202,84 M156,90 C170,84 184,84 196,90" fill="none" stroke={PAPER} strokeWidth="2" strokeLinecap="round" opacity="0.45" />
-        <path d="M132,52 C148,44 170,43 188,50" fill="none" stroke="#2a2621" strokeWidth="2.2" strokeLinecap="round" />
-      </g>
-        </g>
-      </defs>
-
-      {/* comic background: flat spot colours, halftone, speed burst */}
-      <rect x="-60" y="-60" width="420" height="480" fill="#e8322b" />
-      <path d="M-60,250 L360,190 L360,420 L-60,420Z" fill="#b8231d" />
-      <rect x="-60" y="-60" width="420" height="480" fill="url(#dots-ink)" opacity="0.18" />
-      {Array.from({ length: 40 }, (_, i) => (
-        <line key={i} x1="150" y1={i % 2 ? 10 : 24} x2="150" y2="-140" stroke={INK} strokeWidth={i % 3 ? 2 : 5} opacity="0.32" transform={`rotate(${i * 9} 150 140)`} />
-      ))}
-      <circle cx="146" cy="136" r="100" fill="none" stroke={CYAN} strokeWidth="10" opacity="0.9" />
-      <circle cx="150" cy="140" r="100" fill="#ffd23f" stroke={INK} strokeWidth="3" />
-      <circle cx="150" cy="140" r="100" fill="url(#dots-mag)" opacity="0.35" />
-
-      {/* print misregistration: cyan + magenta plates offset under the key plate */}
-      <use href="#sree-char" filter="url(#solid-cyan)" className="sv-c" />
-      <use href="#sree-char" filter="url(#solid-mag)" className="sv-m" />
-      <use href="#sree-char" />
-
-      {/* glitch slices that flicker on a beat */}
-      <rect className="sv-slice" x="0" y="118" width="300" height="7" fill={CYAN} style={{ mixBlendMode: 'multiply' }} />
-      <rect className="sv-slice sv-slice-2" x="0" y="214" width="300" height="4" fill={MAGENTA} style={{ mixBlendMode: 'multiply' }} />
-    </svg>
-  );
+/** A chapter's flat colour. */
+export type Tone = 'work' | 'hill' | 'bench' | 'night' | 'red' | 'dark';
+export function Backdrop({ tone }: { tone: Tone }) {
+  return <div className={`sv-bg sv-${tone}`} aria-hidden />;
 }
 
 /* Brand marks (lucide v1 dropped brand icons). */

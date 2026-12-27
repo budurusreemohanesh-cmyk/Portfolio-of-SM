@@ -6,6 +6,8 @@ import { Backdrop } from '../art';
 import { CYAN, DARK, PEN as L, PHONE, RED, SUN, popIn, type Hobby } from '../content';
 import { useContent } from '../store';
 import { ChapterMark, Pop, Reveal } from '../ui';
+import { Triumph } from '../ride';
+import { Photos } from './Photos';
 
 const EASE = [0.2, 0.7, 0.2, 1] as const;
 
@@ -102,8 +104,8 @@ function Ride({ setHud }: ToyProps) {
 
     const put = (k: string, v: string) => el[k].setAttribute('transform', v);
     put('bike', `translate(${s.x} ${124 - s.h + bob}) rotate(${s.tilt}) scale(${s.z}) translate(-121 -124)`);
-    put('w0', `rotate(${s.spin % 360} 62 98)`);
-    put('w1', `rotate(${s.spin % 360} 180 98)`);
+    put('w0', `rotate(${s.spin % 360})`);
+    put('w1', `rotate(${s.spin % 360})`);
     put('wind', `translate(${-(s.road * 0.4) % 14} 0)`);
     put('ground', `translate(${-(s.road % TILE)} 0)`);
     put('hills', `translate(${-((s.road * 0.2) % 240)} 0)`);
@@ -156,7 +158,7 @@ function Ride({ setHud }: ToyProps) {
       <svg viewBox="0 0 240 140" className="hobby-art w-full" aria-hidden>
         <g data-p="world" opacity="0">
           <g data-p="hills">
-            <path d="M0,122 L40,86 L70,108 L118,70 L166,110 L200,92 L240,122 L280,86 L310,108 L358,70 L406,110 L440,92 L480,122Z" fill="url(#h-light)" {...L} strokeWidth={1.4} opacity="0.5" />
+            <path d="M0,122 V104 L20,100 L34,84 L92,82 L108,98 L132,102 L148,76 L214,74 L230,96 L240,100 L260,100 L274,84 L332,82 L348,98 L372,102 L388,76 L454,74 L470,96 L480,100 V122Z" fill="url(#h-light)" {...L} strokeWidth={1.4} opacity="0.5" />
           </g>
           {ROCKS.map((k, i) => (
             <g key={i}>
@@ -180,35 +182,7 @@ function Ride({ setHud }: ToyProps) {
           <g data-p="wind">
             {[64, 78, 92].map((y, i) => <line key={y} x1={8 + i * 6} y1={y} x2={34 + i * 4} y2={y} {...L} strokeWidth={2} opacity={0.6} />)}
           </g>
-          {[62, 180].map((cx, w) => (
-            <g key={cx}>
-              <circle cx={cx} cy="98" r="23" fill={DARK} {...L} strokeWidth={6} />
-              <circle cx={cx} cy="98" r="13" fill="none" {...L} strokeWidth={1.4} />
-              <g data-p={`w${w}`}>
-                {[0, 45, 90, 135].map((a) => <line key={a} x1={cx - 13} y1="98" x2={cx + 13} y2="98" {...L} strokeWidth={1} transform={`rotate(${a} ${cx} 98)`} />)}
-              </g>
-              <circle cx={cx} cy="98" r="3.5" fill="var(--ink)" />
-            </g>
-          ))}
-          <path d="M62,98 L104,92 L120,104 L96,104Z" fill="none" {...L} />
-          <path d="M98,76 L138,76 L140,104 L100,104Z" fill="url(#h-mid)" {...L} />
-          <path d="M96,104 L52,100" {...L} strokeWidth={5} stroke={CYAN} />
-          <path d="M44,74 L84,66 L114,66 L112,74 L84,76Z" fill="var(--ink)" {...L} />
-          <path d="M110,66 Q122,48 152,54 L156,70 L114,74Z" fill={RED} {...L} />
-          <path d="M152,54 L180,98" {...L} strokeWidth={4.5} />
-          <path d="M146,46 L160,40 M160,40 L166,42" {...L} strokeWidth={3.5} />
-          <circle cx="164" cy="62" r="7" fill={SUN} {...L} />
-          <path d="M158,82 Q176,70 196,84" fill="none" {...L} />
-          <g data-p="rider" opacity="0" fill="none">
-            <path d="M84,60 L120,72 L108,100 L120,102" {...L} strokeWidth={15} />
-            <path d="M84,60 L120,72 L108,100 L120,102" {...L} strokeWidth={8} stroke={DARK} />
-            <path d="M84,58 L106,22" {...L} strokeWidth={24} />
-            <path d="M84,58 L106,22" {...L} strokeWidth={17} stroke={RED} />
-            <path d="M108,26 L128,46 L154,42" {...L} strokeWidth={13} />
-            <path d="M108,26 L128,46 L154,42" {...L} strokeWidth={7} stroke={RED} />
-            <circle cx="116" cy="0" r="18" fill={SUN} {...L} strokeWidth={4} />
-            <path d="M120,-6 L134,-4 L133,6 L120,5Z" fill={DARK} {...L} strokeWidth={3} />
-          </g>
+          <g transform="translate(20.7 14.2) scale(0.25)"><Triumph wheel={(i) => ({ 'data-p': `w${i}` })} rider={<g data-p="rider" opacity="0"><Rider /></g>} /></g>
         </g>
 
         {phase === 'over' && (
@@ -229,6 +203,19 @@ function Ride({ setHud }: ToyProps) {
       )}
     </button>
   );
+}
+
+/** Him, in the bike's own coordinates, dressed as in the photo at the gate: tie-dye hoodie, white pants, clogs, red and black helmet. */
+function Rider() {
+  const o = { stroke: DARK, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const;
+  return <>
+    <path d="M250,150 L392,196 L352,300 L346,366" {...o} strokeWidth="74" /><path d="M250,150 L392,196 L352,300 L346,358" {...o} stroke="#ece6da" strokeWidth="60" /><path d="M280,170 L384,204 M362,232 L338,310" {...o} stroke="#c9c1b1" strokeWidth="5" />
+    <path d="M318,388 Q312,362 342,360 Q368,360 398,372 Q408,384 398,392 H322Z" fill="#d8c9a8" stroke={DARK} strokeWidth="8" strokeLinejoin="round" />
+    <path d="M214,160 Q220,60 300,10 Q352,-8 368,34 Q360,110 306,166Z" fill="#5d4d8a" stroke={DARK} strokeWidth="9" strokeLinejoin="round" />
+    <path d="M300,92 L240,66 M300,92 L232,112 M300,92 L250,150 M300,92 L296,156 M300,92 L336,130 M300,92 L352,72 M300,92 L322,24 M300,92 L276,34" {...o} stroke="#3a2f5e" strokeWidth="9" /><path d="M292,14 Q318,34 356,20" {...o} stroke="#7a69ad" strokeWidth="9" />
+    <path d="M330,40 L412,96 L486,94" {...o} strokeWidth="50" /><path d="M330,40 L412,96 L468,95" {...o} stroke="#5d4d8a" strokeWidth="36" /><path d="M352,46 L366,72 M384,68 L392,94 M426,82 L424,110" {...o} stroke="#3a2f5e" strokeWidth="8" /><path d="M474,94 h14" {...o} stroke="#7d4f35" strokeWidth="30" />
+    <path d="M300,-28 Q300,-98 366,-100 Q430,-98 432,-34 L428,2 Q390,18 334,12 Q302,4 300,-28Z" fill="#1c1b20" stroke={DARK} strokeWidth="9" /><path d="M322,-84 Q360,-104 410,-86 L392,-60 L350,-56 L330,-30 L308,-34 Q306,-66 322,-84Z" fill="#d5251f" /><path d="M392,-60 L350,-56 L330,-30 M334,-90 Q352,-76 350,-56" {...o} stroke="#f1eada" strokeWidth="6" /><path d="M372,-48 L431,-44 L430,-14 L382,-10 Q364,-30 372,-48Z" fill="#4d525c" stroke={DARK} strokeWidth="6" strokeLinejoin="round" /><path d="M384,-40 L420,-37" {...o} stroke="#b9c2cf" strokeWidth="5" />
+  </>;
 }
 
 /* ───────── Making content: every press posts the next reel ───────── */
@@ -286,7 +273,7 @@ const STOPS = [
   { name: '', pin: [186, 62, 1], sun: [58, 34] },
   { name: 'Back road', pin: [140, 100, 0.7], sun: [98, 18] },
   { name: 'New town', pin: [214, 98, 0.7], sun: [222, 62] },
-  { name: 'The top, by night', pin: [138, 34, 0.7], sun: [226, 124] },
+  { name: 'The top, by night', pin: [184, 42, 0.7], sun: [226, 124] },
 ];
 
 function Travel({ setHud }: ToyProps) {
@@ -303,9 +290,9 @@ function Travel({ setHud }: ToyProps) {
           <path d="M62,18 A14,14 0 1 0 72,40 A12,12 0 0 1 62,18Z" fill="var(--ink)" />
         </motion.g>
         <motion.circle r="14" fill={SUN} {...L} initial={false} animate={{ cx: sun[0], cy: sun[1], opacity: night ? 0 : 1 }} transition={slow} />
-        <path d="M0,118 L56,52 L92,92 L138,34 L196,100 L240,72 L240,140 L0,140Z" fill={DARK} />
-        <path d="M0,118 L56,52 L92,92 L138,34 L196,100 L240,72 L240,140 L0,140Z" fill="url(#h-mid)" {...L} />
-        <path d="M56,52 L66,64 L58,62 L50,68Z M138,34 L150,48 L140,46 L130,52Z" fill="var(--ink)" />
+        <path d="M0,100 L26,92 L40,64 L104,59 L120,82 L140,86 L152,46 L212,41 L226,68 L240,72 V140 H0Z" fill={DARK} />
+        <path d="M0,100 L26,92 L40,64 L104,59 L120,82 L140,86 L152,46 L212,41 L226,68 L240,72 V140 H0Z" fill="url(#h-mid)" {...L} />
+        <path d="M46,68 v12 M56,66 v17 M66,66 v11 M77,65 v16 M88,64 v12 M97,64 v15 M158,50 v14 M168,49 v20 M178,48 v13 M189,47 v19 M200,46 v13 M209,46 v16" {...L} strokeWidth={1.8} />
         <path d={ROAD} fill={DARK} {...L} strokeWidth={14} />
         <path d={ROAD} fill="none" stroke={DARK} strokeWidth={9} strokeLinecap="round" />
         <path className="hob-road" d={ROAD} fill="none" stroke={SUN} strokeWidth={1.6} strokeDasharray="5 6" />
@@ -340,16 +327,17 @@ export function Hobbies() {
 
   return (
     <section id="hobbies" ref={root} className="isolate relative overflow-hidden bg-[var(--paper)] px-5 py-28 md:px-10 md:py-40">
-      <Backdrop tone="dawn" />
+      <Backdrop tone="night" />
       <div className="mx-auto max-w-7xl">
-        <Reveal><ChapterMark no="VI" name="Off the clock" /></Reveal>
-        <Reveal delay={0.1}><h2 className="f-serif font-black uppercase leading-[0.85] text-[clamp(3rem,8vw,8rem)] mt-4"><Pop>When the</Pop><br /><Pop>laptop</Pop> <span className="italic font-light normal-case"><Pop>closes</Pop></span>.</h2></Reveal>
+        <Reveal><ChapterMark km={5} name="OFF WORK" /></Reveal>
+        <Reveal delay={0.1}><h2 className="f-serif leading-[0.85] text-[clamp(3rem,8vw,8rem)] mt-4"><Pop>Away from</Pop><br /><Pop>the laptop</Pop></h2></Reveal>
+
+        <Photos />
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {HOBBIES.map((h, i) => <Card key={i} {...h} i={i} />)}
         </div>
 
-        <Reveal delay={0.2}><p className="mt-14 text-center f-serif italic text-[clamp(1.3rem,2.4vw,2rem)]">…and whatever's around the <span className="t-coral">next corner</span>.</p></Reveal>
       </div>
     </section>
   );

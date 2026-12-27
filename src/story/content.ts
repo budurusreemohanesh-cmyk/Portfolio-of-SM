@@ -3,11 +3,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import posImg from '@/assets/images/pos.webp';
 import lumiereImg from '@/assets/images/lumiere.webp';
-import chitImg from '@/assets/images/chit_fund.webp';
+import asciiImg from '@/assets/images/ascii.webp';
+import stashImg from '@/assets/images/stash.webp';
 import bingoImg from '@/assets/images/bingo.webp';
 
 /** Built-in screenshots are stored as `asset:<key>` so saved edits survive rebuilds (hashed file names change). */
-const ASSETS: Record<string, string> = { pos: posImg, lumiere: lumiereImg, chit: chitImg, bingo: bingoImg };
+const ASSETS: Record<string, string> = { pos: posImg, lumiere: lumiereImg, ascii: asciiImg, stash: stashImg, bingo: bingoImg };
 export const imageSrc = (src: string) => (src.startsWith('asset:') ? ASSETS[src.slice(6)] ?? '' : src);
 
 /** Shared smooth-scroll instance (set by StoryApp). */
@@ -27,7 +28,10 @@ export const INK = '#12100e';
 export const PAPER = '#f1eada';
 export const CORAL = '#e8322b';
 /** The illustrators' kit: flat spot colours and the cream key line. */
-export const RED = CORAL, CYAN = '#19c6ff', SUN = '#ffd23f', DARK = '#141210';
+export const RED = CORAL, CYAN = '#3fa796', SUN = '#ffd23f', DARK = '#141210';
+/** The hills after dark, as seen from the window. */
+export type HillInks = { far: string; mid: string; cut: string; tar: string; kerb: string };
+export const NIGHT: HillInks = { far: '#1d2230', mid: '#151823', cut: '#262c3d', tar: '#25242a', kerb: '#a9a294' };
 export const PEN = { stroke: 'var(--ink)', strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
 export const LINKS = {
@@ -39,15 +43,13 @@ export const CONTACT_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbzPyZoW8box2lHvKozRhynchdXGaxKldb9Pc2SOOj3W-09fPmA2NKTm--UCKzkOQpCl/exec';
 
 export const CHAPTERS = [
-  { id: 'title', label: 'Prologue' },
-  { id: 'blank', label: 'The Blank Screen' },
-  { id: 'relics', label: 'The Relics' },
-  { id: 'press', label: 'The Print Shop' },
-  { id: 'journey', label: 'The Journey' },
-  { id: 'toolkit', label: 'The Toolkit' },
-  { id: 'hobbies', label: 'Off the Clock' },
-  { id: 'motto', label: 'The Creed' },
-  { id: 'contact', label: 'Epilogue' },
+  { id: 'title', label: 'Tirupati' },
+  { id: 'blank', label: 'First line' },
+  { id: 'relics', label: 'Work' },
+  { id: 'journey', label: 'Story' },
+  { id: 'toolkit', label: 'Tools' },
+  { id: 'hobbies', label: 'Off work' },
+  { id: 'contact', label: 'Say hi' },
 ] as const;
 
 export type Relic = {
@@ -67,12 +69,38 @@ export type Relic = {
 
 export const RELICS: Relic[] = [
   {
-    id: 'pos',
+    id: 'ascii',
     no: 'I',
+    title: 'ASCII Art Generator',
+    kind: 'Python · React',
+    image: 'asset:ascii',
+    blurb: 'Turns any image into art made of letters, sets it moving, and saves it as a video, GIF, picture or text.',
+    problem: 'Text art is fun to share, but turning a picture into good text, making it move and saving it somewhere useful usually takes three different tools.',
+    solution: 'A FastAPI engine matches each small area of the image to a character by brightness, and a React app previews it live. Motion, wallpapers and video export run entirely in the browser.',
+    features: ['Live preview of colour, characters and detail', 'Five looping motions: Wave, Shine, Rain, Zoom and Type', 'Exports PNG, SVG, TXT, MP4 and GIF', 'Live wallpapers, even from your own video', 'Private gallery with no account'],
+    stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'Tailwind', 'Vite'],
+    github: 'https://github.com/budurusreemohanesh-cmyk/ASCII-Art-Generator',
+  },
+  {
+    id: 'stash',
+    no: 'II',
+    title: 'Stash',
+    kind: 'Flutter · Supabase',
+    image: 'asset:stash',
+    blurb: 'Save a link from any app. Stash checks it, files it in the right place and finds it again.',
+    problem: 'Reels, recipes, tutorials and places get saved in ten different apps, then never seen again.',
+    solution: 'A team project: a Flutter app that takes links from the share menu, removes duplicates, adds titles and tags, and files them by topic. It works offline, syncs through Supabase, and its assistant answers simple requests on the phone.',
+    features: ['Files links by topic, and into YouTube and Reels', 'Finds the places in a reel and puts them on a map', 'Plans a day from saved places, with meals nearby', 'Nearby alerts, off until you turn them on', 'Fingerprint, face or PIN lock'],
+    stack: ['Flutter', 'Dart', 'Riverpod', 'Supabase', 'Hive'],
+    github: 'https://github.com/gnanaofficial/Stash/tree/mohanesh',
+  },
+  {
+    id: 'pos',
+    no: 'III',
     title: 'Event POS',
     kind: 'Flutter · Firebase',
     image: 'asset:pos',
-    blurb: 'A point-of-sale that keeps a busy counter moving — even when the Wi-Fi does not.',
+    blurb: 'Keeps a busy food stall moving, even when the Wi-Fi drops.',
     problem: 'Event stalls and small shops juggled paper bills and spreadsheets with no live view of stock or sales.',
     solution: 'A cross-platform Flutter app on Firebase with real-time sync, so every device sees the same counter.',
     features: ['Inventory management', 'Real-time syncing', 'Sales reporting'],
@@ -81,11 +109,11 @@ export const RELICS: Relic[] = [
   },
   {
     id: 'lumiere',
-    no: 'II',
+    no: 'IV',
     title: 'Lumiere',
     kind: 'Flutter · Riverpod',
     image: 'asset:lumiere',
-    blurb: 'A security app with a calm face — clean architecture under a quiet, glowing UI.',
+    blurb: 'Checks people in at the gate. Quiet to look at, quick to use.',
     problem: 'Security tools tend to feel loud and hostile; people avoid opening them.',
     solution: 'A Flutter app with Riverpod state and GoRouter navigation, designed to feel calm and trustworthy.',
     features: ['Riverpod state management', 'Declarative GoRouter navigation', 'Polished, minimal UI'],
@@ -94,29 +122,16 @@ export const RELICS: Relic[] = [
   },
   {
     id: 'bingo',
-    no: 'III',
+    no: 'V',
     title: 'Multiplayer Bingo',
     kind: 'Vanilla JS · Firebase',
     image: 'asset:bingo',
-    blurb: 'Bingo with friends in real time — every called number lands on every board at once.',
+    blurb: 'Bingo with friends who are far away. Call a number and it lands on every board at once.',
     problem: 'Playing bingo with friends who are apart means someone reading numbers out over a call and everyone keeping up by hand.',
-    solution: 'A browser game on Firebase Realtime Database that syncs every call to every player instantly — no install, just a link.',
+    solution: 'A browser game on Firebase Realtime Database that syncs every call to every player instantly. No install, just a link.',
     features: ['Real-time multiplayer', 'Live sync across every board', 'Runs in any browser'],
     stack: ['JavaScript', 'HTML', 'CSS', 'Firebase Realtime DB'],
     live: 'https://b-i-n-g-o.onrender.com/',
-  },
-  {
-    id: 'chit',
-    no: 'IV',
-    title: 'Chit Fund Manager',
-    kind: 'Flutter · Offline-first',
-    image: 'asset:chit',
-    blurb: 'Members, contributions and payouts — calculated automatically, stored privately on the device.',
-    problem: 'Chit funds run on trust and notebooks; tracking is error-prone and data privacy matters.',
-    solution: 'An offline-first Flutter app with local storage and automated calculations.',
-    features: ['Member management', 'Offline support', 'Automated calculations'],
-    stack: ['Flutter', 'Dart', 'Local Storage'],
-    github: 'https://github.com/budurusreemohanesh-cmyk/Chits-Manage-',
   },
 ];
 
@@ -128,11 +143,11 @@ export const ARCHIVE: ArchiveItem[] = [
 
 export type JourneyItem = { year: string; title: string; org: string; text: string; size: 'wide' | 'tall' | 'sq'; art?: 'study' | 'stage' | 'poster' | 'night' | 'ship' };
 export const JOURNEY: JourneyItem[] = [
-  { year: '2023', title: 'B.Tech CSE (AI/ML)', org: 'SVCE Tirupati', text: 'He enrols, opens an editor, and starts asking how things work.', size: 'wide', art: 'study' },
-  { year: '2023', title: 'Event Coordinator', org: 'SVCE', text: 'Learns that shipping an event is shipping a product — deadlines, people, polish.', size: 'sq', art: 'stage' },
-  { year: '2024', title: 'Design Lead', org: 'GDG On Campus', text: 'Becomes the one who decides how things look — posters, layouts, systems.', size: 'sq', art: 'poster' },
-  { year: '2024', title: 'Smart India Hackathon', org: 'SIH + 1 national', text: 'Long nights, cold chai, one working demo.', size: 'sq', art: 'night' },
-  { year: '2026', title: 'Developer Intern · Completed', org: 'IIT Tirupati', text: 'Finishes his internship building for the web and Flutter — screens, state, data, shipped.', size: 'wide', art: 'ship' },
+  { year: '2023', title: 'B.Tech CSE (AI/ML)', org: 'SVCE Tirupati', text: 'I joined for AI and ML, opened an editor, and kept asking why.', size: 'wide', art: 'study' },
+  { year: '2023', title: 'Event Coordinator', org: 'SVCE', text: 'Deadlines, people, last-minute fixes. An event is a lot like an app.', size: 'sq', art: 'stage' },
+  { year: '2024', title: 'Design Lead', org: 'GDG On Campus', text: 'Posters, layouts, systems. I got to decide how things looked.', size: 'sq', art: 'poster' },
+  { year: '2024', title: 'Smart India Hackathon', org: 'SIH + 1 national', text: 'Long nights, cold chai, and one demo that worked.', size: 'sq', art: 'night' },
+  { year: '2026', title: 'Developer Intern · Completed', org: 'IIT Tirupati', text: 'Screens, state, data. Web and Flutter work, finished and shipped.', size: 'wide', art: 'ship' },
 ];
 
 export type ToolGroup = { title: string; items: string[] };
@@ -146,9 +161,9 @@ export const TOOLKIT: ToolGroup[] = [
 
 export type Hobby = { art: 'ride' | 'content' | 'explore'; title: string; text: string };
 export const HOBBIES: Hobby[] = [
-  { art: 'ride', title: 'Riding', text: 'Two wheels, an open road and the phone on silent — where the best ideas turn up.' },
-  { art: 'content', title: 'Making content', text: 'Runs content across multiple pages — planning, shooting, editing, posting. Same craft as shipping an app.' },
-  { art: 'explore', title: 'Exploring places', text: 'New towns, back roads, the view from the top. Always one more turn to take.' },
+  { art: 'ride', title: 'Riding', text: 'My Triumph, an open road, phone on silent. That is where my ideas turn up.' },
+  { art: 'content', title: 'Making content', text: 'I run a few pages. Plan it, shoot it, edit it, post it, do it again.' },
+  { art: 'explore', title: 'Exploring places', text: 'New towns, back roads, the view from the top. There is always one more turn.' },
 ];
 
 export const MARQUEE = ['React', 'Flutter', 'TypeScript', 'Figma', 'Firebase', 'Python', 'Node.js', 'GSAP', 'Dart', 'Supabase'];

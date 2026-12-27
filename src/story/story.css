@@ -10,10 +10,11 @@ html.lenis, html.lenis body { height: auto; }
   --paper: #0e0d0c;
   --paper-2: #181614;
   --coral: #e8322b;
-  --cyan: #19c6ff;
+  --cyan: #3fa796;
   --magenta: #e8322b;
   --sun: #ffd23f;
-  --serif: 'Fraunces', 'Times New Roman', serif;
+  --serif: 'Yatra One', 'Rockwell', serif; /* drawn from the hand-painted signs of Indian railway stations */
+  --hand: 'Kalam', 'Segoe Print', cursive;
   --sans: 'Inter', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   background: var(--paper);
@@ -29,22 +30,11 @@ html:has(.story) { scrollbar-width: none; }
 .story [data-lenis-prevent] { scrollbar-width: none; }
 .story [data-lenis-prevent]::-webkit-scrollbar { width: 0; }
 
-.f-serif { font-family: var(--serif); font-variation-settings: 'SOFT' 50, 'WONK' 1; }
+.f-serif { font-family: var(--serif); font-weight: 400 !important; font-style: normal !important; }
+.f-hand { font-family: var(--hand); font-weight: 400; }
 .f-mono { font-family: var(--mono); }
 .t-coral { color: var(--coral); }
-.t-label { font: 600 11px/1.5 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; }
-
-/* preloader monogram: ink draws, then fills */
-.draw-s { fill: transparent; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw-s 1.9s ease-in-out forwards; }
-.draw-c { stroke: var(--cyan); animation-name: draw-c; }
-.draw-r { stroke: var(--coral); animation-name: draw-r; }
-@keyframes draw-c { 75% { stroke-dashoffset: 0; fill: transparent; } 100% { stroke-dashoffset: 0; fill: var(--cyan); } }
-@keyframes draw-r { 75% { stroke-dashoffset: 0; fill: transparent; } 100% { stroke-dashoffset: 0; fill: var(--coral); } }
-/* toolkit cards: a hard-edged halftone corner, like a screen-printed tint */
-.tk-card::after { content: ''; position: absolute; top: 0; right: 0; width: 48%; height: 75%; z-index: -1; pointer-events: none;
-  background: radial-gradient(circle, rgba(232, 50, 43, 0.5) 0 30%, transparent 33%) 0 0 / 9px 9px;
-  clip-path: polygon(35% 0, 100% 0, 100% 100%); }
-@keyframes draw-s { 75% { stroke-dashoffset: 0; fill: transparent; } 100% { stroke-dashoffset: 0; fill: var(--ink); } }
+.t-label { font: 600 13px/1.4 var(--sans); }
 
 /* paper grain over everything */
 .grain {
@@ -57,30 +47,21 @@ html:has(.story) { scrollbar-width: none; }
   50% { transform: translate(2%, -3%); } 75% { transform: translate(-1%, 3%); }
 }
 
-/* comic caption box */
+/* a slip of paper with his handwriting on it */
 .caption {
-  background: var(--sun); color: #12100e;
-  border: 1.5px solid #12100e; box-shadow: -3px -3px 0 var(--cyan), 4px 4px 0 var(--magenta);
-  padding: 12px 16px; max-width: 380px;
-  font: 600 12px/1.55 var(--sans); letter-spacing: 0.08em; text-transform: uppercase;
+  background: #f1eada; color: #12100e; padding: 12px 16px 10px; max-width: 400px;
+  font: 400 17px/1.35 var(--hand);
 }
-.caption b { color: #b8231d; font-weight: 700; }
-
-/* halftone backdrop (portrait panel) */
-.halftone {
-  background-color: var(--paper);
-  background-image: radial-gradient(circle at center, var(--ink) 0 46%, transparent 48%);
-  background-size: 7px 7px;
-}
+.caption b { font-weight: 700; color: #b8231d; }
 
 .split-char { display: inline-block; will-change: transform; }
 
 .panel {
   border: 2px solid var(--ink); background: var(--paper);
-  box-shadow: -5px -4px 0 var(--cyan), 6px 6px 0 var(--magenta); overflow: hidden; position: relative;
+  overflow: hidden; position: relative;
 }
 
-.outline-text { -webkit-text-stroke: 1.5px var(--ink); color: transparent; text-shadow: 0.05em 0.04em 0 rgba(232, 50, 43, 0.55); }
+.outline-text { color: var(--sun); }
 .fill-text {
   background: linear-gradient(90deg, var(--ink) 50%, rgba(241, 234, 218, 0.14) 50%);
   background-size: 200% 100%; background-position: 100% 0;
@@ -99,98 +80,20 @@ html:has(.story) { scrollbar-width: none; }
 
 @media (hover: none) { .cursor { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fill-text { background-position: 0 0; } }
-/* comic misprint: offset colour plates that jolt on a beat, plus flickering glitch slices */
-.sv-c { transform: translate(-4px, 2px); mix-blend-mode: multiply; animation: sv-c 3.2s steps(1) infinite; }
-.sv-m { transform: translate(4px, -1px); mix-blend-mode: multiply; animation: sv-m 3.2s steps(1) infinite; }
-@keyframes sv-c { 0%, 100% { transform: translate(-4px, 2px); } 88% { transform: translate(-10px, 1px); } 92% { transform: translate(-2px, 5px); } 95% { transform: translate(-4px, 2px); } }
-@keyframes sv-m { 0%, 100% { transform: translate(4px, -1px); } 88% { transform: translate(9px, -3px); } 92% { transform: translate(1px, 1px); } 95% { transform: translate(4px, -1px); } }
-.sv-slice { opacity: 0; animation: sv-slice 3.2s steps(1) infinite; }
-.sv-slice-2 { animation-delay: 0.12s; }
-@keyframes sv-slice { 88% { opacity: 0.85; } 94% { opacity: 0; } }
-.fig { filter: drop-shadow(-4px 1px 0 rgba(25, 198, 255, 0.55)) drop-shadow(4px -1px 0 rgba(232, 50, 43, 0.55)); }
+/* painted lettering: the edge of the brush, not of a machine */
+.story :is(h1, h2, h3) { filter: url(#rough-type); }
+.sv-btn { transition: transform .12s, background-color .2s; }
+.sv-btn:active { transform: translateY(2px); }
 
+/* one flat colour per chapter, the way the light goes on a ride */
+.sv-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sv-work { background: #15110d; } .sv-hill { background: #0d1310; } .sv-bench { background: #1b1512; }
+.sv-night { background: #0f141f; } .sv-red { background: #c4281f; } .sv-dark { background: #0c0b0a; }
+@media (prefers-reduced-motion: reduce) { .grain { animation: none; } }
+/* phones: leave out the full-screen texture and the rough edge nobody can see at this size */
+@media (max-width: 767px) { .grain { display: none; } .story :is(h1, h2, h3) { filter: none; } }
 
-/* ───────── comic misprint, site-wide ───────── */
-/* big headings: cyan + magenta plates under the ink, jolting on the same 3.2s beat as the portrait */
-.story :is(h1, h2):not(:has(.fill-text)) {
-  text-shadow: -0.025em 0.015em 0 var(--cyan), 0.025em -0.01em 0 var(--magenta);
-  animation: sv-text 3.2s steps(1) infinite;
-}
-@keyframes sv-text {
-  88% { text-shadow: -0.06em 0.01em 0 var(--cyan), 0.055em -0.025em 0 var(--magenta); }
-  92% { text-shadow: -0.01em 0.04em 0 var(--cyan), 0.01em 0.01em 0 var(--magenta); }
-  95% { text-shadow: -0.025em 0.015em 0 var(--cyan), 0.025em -0.01em 0 var(--magenta); }
-}
-/* motto: ink fill keeps its scroll scrub, the plates sit on a copy behind it */
-.story .fill-text { position: relative; }
-.story .fill-text::before {
-  content: attr(data-text); position: absolute; inset: 0; z-index: -1;
-  color: transparent; text-shadow: -0.03em 0.02em 0 var(--cyan), 0.03em -0.015em 0 var(--magenta);
-}
-
-/* panels + buttons: hover jolts the plates */
-.panel:hover { box-shadow: -9px -3px 0 var(--cyan), 9px 7px 0 var(--magenta); }
-.sv-btn { box-shadow: -3px 2px 0 var(--cyan), 3px -2px 0 var(--magenta); transition: box-shadow .15s steps(2), transform .3s; }
-.sv-btn:hover { box-shadow: -7px 3px 0 var(--cyan), 7px -4px 0 var(--magenta); }
-
-/* ───────── comic backdrops (Backdrop component) ───────── */
-.sv-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--w2); }
-.sv-bg > i { position: absolute; inset: 0; }
-/* one flat, hand-angled colour block — printed as a second spot colour, no blends */
-.sv-bg::before { content: ''; position: absolute; inset: 0; background: var(--w3); clip-path: polygon(0 80%, 100% 61%, 100% 100%, 0 100%); }
-/* speed lines burst out from a crisp circle behind the content */
-.sv-lines {
-  background: repeating-conic-gradient(from 0deg at 50% 40%, var(--line) 0 0.8deg, transparent 0.8deg 5.5deg);
-  -webkit-mask: radial-gradient(circle at 50% 40%, transparent 0 27%, #000 27%); mask: radial-gradient(circle at 50% 40%, transparent 0 27%, #000 27%);
-}
-/* Ben-Day screen that steps down in dot size in hard bands (like real print), with an offset second plate */
-.sv-dots {
-  background: radial-gradient(circle, var(--dot) 0 var(--r), transparent calc(var(--r) + 3%)) 0 0 / 12px 12px,
-              radial-gradient(circle, var(--dot2) 0 calc(var(--r) - 8%), transparent calc(var(--r) - 5%)) 3px 4px / 12px 12px;
-}
-.sv-d1 { --r: 40%; -webkit-mask: linear-gradient(155deg, #000 0 13%, transparent 13%), linear-gradient(335deg, #000 0 9%, transparent 9%);
-  mask: linear-gradient(155deg, #000 0 13%, transparent 13%), linear-gradient(335deg, #000 0 9%, transparent 9%); }
-.sv-d2 { --r: 28%; -webkit-mask: linear-gradient(155deg, transparent 13%, #000 13% 22%, transparent 22%), linear-gradient(335deg, transparent 9%, #000 9% 16%, transparent 16%);
-  mask: linear-gradient(155deg, transparent 13%, #000 13% 22%, transparent 22%), linear-gradient(335deg, transparent 9%, #000 9% 16%, transparent 16%); }
-.sv-d3 { --r: 17%; -webkit-mask: linear-gradient(155deg, transparent 22%, #000 22% 31%, transparent 31%), linear-gradient(335deg, transparent 16%, #000 16% 23%, transparent 23%);
-  mask: linear-gradient(155deg, transparent 22%, #000 22% 31%, transparent 31%), linear-gradient(335deg, transparent 16%, #000 16% 23%, transparent 23%); }
-/* misregistered halo ring peeking from a corner */
-.sv-bg > .sv-ring {
-  inset: auto; left: -18vmax; bottom: -22vmax; width: 52vmax; aspect-ratio: 1; border-radius: 50%;
-  border: 3px solid var(--ringc); box-shadow: -14px 9px 0 -1px var(--cyan), 14px -8px 0 -1px var(--magenta); opacity: 0.55;
-}
-/* glitch bands flicker on the same beat as the portrait */
-.sv-glitch {
-  background: linear-gradient(transparent 21%, var(--cyan) 21% calc(21% + 12px), transparent calc(21% + 12px) 63%, var(--magenta) 63% calc(63% + 6px), transparent calc(63% + 6px) 84%, var(--cyan) 84% calc(84% + 5px), transparent calc(84% + 5px));
-  mix-blend-mode: var(--blend); opacity: 0; animation: sv-band 3.2s steps(1) infinite;
-}
-@keyframes sv-band { 88% { opacity: 0.7; transform: translateX(-3%); } 91% { transform: translateX(4%); } 94% { opacity: 0; transform: none; } }
-
-/* palettes — Brooklyn red: warm black page, one flat spot-colour block per chapter */
-.sv-dawn   { --w2: #0e0d0c; --w3: #2b0f0c; }
-.sv-lemon  { --w2: #100e0c; --w3: #241d12; }
-.sv-sky    { --w2: #0e0d0c; --w3: #0d1a21; }
-.sv-lilac  { --w2: #110f0d; --w3: #2b0f0c; }
-.sv-sunset { --w2: #c4241e; --w3: #9c1b15; }
-.sv-night  { --w2: #0e0d0c; --w3: #1a1714; }
-.sv-violet { --w2: #0f0d0c; --w3: #0d1a21; }
-.sv-dawn, .sv-lemon, .sv-sky, .sv-lilac, .sv-night, .sv-violet {
-  --line: rgba(241, 234, 218, 0.05); --dot: rgba(232, 50, 43, 0.38); --dot2: rgba(25, 198, 255, 0.22);
-  --ringc: #e8322b; --blend: screen;
-}
-.sv-sunset { --line: rgba(14, 13, 12, 0.2); --dot: rgba(14, 13, 12, 0.32); --dot2: rgba(255, 210, 63, 0.32); --ringc: #19c6ff; --blend: multiply; }
-.sv-lemon { --dot2: rgba(255, 210, 63, 0.26); }
-.sv-sky, .sv-violet { --dot: rgba(25, 198, 255, 0.3); --dot2: rgba(232, 50, 43, 0.22); --ringc: #19c6ff; }
-
-/* vary the composition per chapter so no two backdrops repeat */
-.sv-lemon > .sv-ring, .sv-sunset > .sv-ring { left: auto; right: -20vmax; bottom: auto; top: -26vmax; }
-.sv-sky > .sv-ring { left: auto; right: -24vmax; bottom: -20vmax; }
-.sv-lilac > .sv-ring { bottom: auto; top: -24vmax; }
-
-@media (prefers-reduced-motion: reduce) { .grain, .sv-c, .sv-m, .sv-slice, .sv-glitch, .story :is(h1, h2) { animation: none; } }
-
-/* hobby spot art: misregistered cyan / red plates behind the cream key line */
-.hobby-art { filter: drop-shadow(-3px 2px 0 rgba(25, 198, 255, 0.85)) drop-shadow(3px -2px 0 rgba(232, 50, 43, 0.85)); }
+.hobby-art { filter: url(#rough); }
 
 /* hobby toys: small idle loops, off for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -228,9 +131,58 @@ html:has(.story) { scrollbar-width: none; }
 @keyframes jolt-a { from { transform: translateY(2.5px); } }
 @keyframes jolt-b { from { transform: translateY(2.5px); } }
 
-/* portrait: the pupils follow --ex/--ey, --wink closes one eye (custom properties reach every misprint plate) */
-.sv-look { transform: translate(var(--ex, 0), var(--ey, 0)); transition: transform 0.12s ease-out; }
-.sv-wink { opacity: var(--wink, 0); }
-.sv-lid { transform: translateY(calc(var(--wink, 0) * 7px)); transition: transform 0.08s; }
-@media (prefers-reduced-motion: no-preference) { .gear { animation: gear linear infinite; } }
-@keyframes gear { to { transform: rotate(360deg); } }
+
+/* town lights, a few of them flickering */
+@media (prefers-reduced-motion: no-preference) { .lamp { animation: lamp 5s steps(1) infinite; } }
+@keyframes lamp { 0%, 92%, 96% { opacity: 1; } 90%, 94% { opacity: 0.25; } }
+
+/* ───────── the opening: the printed sunrise ───────── */
+.opening { --cyan: #19c6ff; --w3: #2b0f0c; --line: rgba(241, 234, 218, 0.05); --dot: rgba(232, 50, 43, 0.38); --dot2: rgba(25, 198, 255, 0.22); --ringc: #e8322b; --blend: screen; }
+.sv-print { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #0e0d0c; }
+.sv-print > i { position: absolute; inset: 0; }
+/* one flat, hand-angled colour block — printed as a second spot colour, no blends */
+.sv-print::before { content: ''; position: absolute; inset: 0; background: var(--w3); clip-path: polygon(0 80%, 100% 61%, 100% 100%, 0 100%); }
+/* speed lines burst out from a crisp circle behind the content */
+.sv-lines {
+  background: repeating-conic-gradient(from 0deg at 50% 40%, var(--line) 0 0.8deg, transparent 0.8deg 5.5deg);
+  -webkit-mask: radial-gradient(circle at 50% 40%, transparent 0 27%, #000 27%); mask: radial-gradient(circle at 50% 40%, transparent 0 27%, #000 27%);
+}
+/* Ben-Day screen that steps down in dot size in hard bands (like real print), with an offset second plate */
+.sv-dots {
+  background: radial-gradient(circle, var(--dot) 0 var(--r), transparent calc(var(--r) + 3%)) 0 0 / 12px 12px,
+              radial-gradient(circle, var(--dot2) 0 calc(var(--r) - 8%), transparent calc(var(--r) - 5%)) 3px 4px / 12px 12px;
+}
+.sv-d1 { --r: 40%; -webkit-mask: linear-gradient(155deg, #000 0 13%, transparent 13%), linear-gradient(335deg, #000 0 9%, transparent 9%);
+  mask: linear-gradient(155deg, #000 0 13%, transparent 13%), linear-gradient(335deg, #000 0 9%, transparent 9%); }
+.sv-d2 { --r: 28%; -webkit-mask: linear-gradient(155deg, transparent 13%, #000 13% 22%, transparent 22%), linear-gradient(335deg, transparent 9%, #000 9% 16%, transparent 16%);
+  mask: linear-gradient(155deg, transparent 13%, #000 13% 22%, transparent 22%), linear-gradient(335deg, transparent 9%, #000 9% 16%, transparent 16%); }
+.sv-d3 { --r: 17%; -webkit-mask: linear-gradient(155deg, transparent 22%, #000 22% 31%, transparent 31%), linear-gradient(335deg, transparent 16%, #000 16% 23%, transparent 23%);
+  mask: linear-gradient(155deg, transparent 22%, #000 22% 31%, transparent 31%), linear-gradient(335deg, transparent 16%, #000 16% 23%, transparent 23%); }
+/* misregistered halo ring peeking from a corner */
+.sv-print > .sv-ring {
+  inset: auto; left: -18vmax; bottom: -22vmax; width: 52vmax; aspect-ratio: 1; border-radius: 50%;
+  border: 3px solid var(--ringc); box-shadow: -14px 9px 0 -1px var(--cyan), 14px -8px 0 -1px var(--magenta); opacity: 0.55;
+}
+/* glitch bands flicker on the same beat as the portrait */
+.sv-glitch {
+  background: linear-gradient(transparent 21%, var(--cyan) 21% calc(21% + 12px), transparent calc(21% + 12px) 63%, var(--magenta) 63% calc(63% + 6px), transparent calc(63% + 6px) 84%, var(--cyan) 84% calc(84% + 5px), transparent calc(84% + 5px));
+  mix-blend-mode: var(--blend); opacity: 0; animation: sv-band 3.2s steps(1) infinite;
+}
+@keyframes sv-band { 88% { opacity: 0.7; transform: translateX(-3%); } 91% { transform: translateX(4%); } 94% { opacity: 0; transform: none; } }
+
+.opening h1 { text-shadow: -0.025em 0.015em 0 var(--cyan), 0.025em -0.01em 0 var(--magenta); }
+@media (prefers-reduced-motion: reduce) { .sv-glitch { animation: none; } }
+
+/* moths in the headlight */
+.moth { animation: moth 4.2s ease-in-out infinite; }
+@keyframes moth { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(22px, -16px); } 45% { transform: translate(-10px, -30px); } 70% { transform: translate(18px, 12px); } }
+/* no box around a drawing after a mouse click; keyboard focus still shows */
+.story svg [role='button']:focus:not(:focus-visible) { outline: none; }
+
+/* the classroom board: painted green-black, wooden frame, and a tooth to the surface that breaks up everything chalked on it */
+.board { background: #121b17; border: 13px solid #4a3421; outline: 2px solid #20150c; box-shadow: inset 0 0 0 3px #0f1713, 0 24px 60px rgba(0, 0, 0, 0.5); }
+.board::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 10; will-change: transform;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='t' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.071  0 0 0 0 0.106  0 0 0 0 0.09  0 0 0 -9 3.95'/></filter><rect width='100%25' height='100%25' filter='url(%23t)'/></svg>"); }
+.board figure { z-index: 11; }
+.tape { position: absolute; width: 74px; height: 24px; background: rgba(233, 215, 160, 0.82); clip-path: polygon(0 0, 3% 22%, 0 40%, 3% 62%, 0 82%, 2% 100%, 98% 100%, 100% 80%, 97% 60%, 100% 38%, 97% 18%, 100% 0); }
+.sketch text { font-family: var(--hand); font-weight: 700; }

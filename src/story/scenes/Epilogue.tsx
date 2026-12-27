@@ -1,57 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { motion } from 'framer-motion';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { Backdrop, GithubIcon, LinkedinIcon } from '../art';
-import { CINEMA, CONTACT_ENDPOINT, LINKS, PHONE, goTo, popIn } from '../content';
+import { GithubIcon, LinkedinIcon } from '../art';
+import { NightRoad } from './NightRoad';
+import { CONTACT_ENDPOINT, LINKS, goTo } from '../content';
 import { ChapterMark, Magnetic } from '../ui';
 
-const EASE = [0.2, 0.7, 0.2, 1] as const;
-
-/* ───────── Ch.6 — The Creed: giant motto fills with ink as you scroll ───────── */
-export function Motto() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(() => {
-    gsap.matchMedia().add(CINEMA, () => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: 'top top', end: '+=140%', scrub: 1, pin: true } });
-      tl.to('.fill-1', { backgroundPosition: '0% 0', ease: 'none' })
-        .to('.fill-2', { backgroundPosition: '0% 0', ease: 'none' })
-        .from('.creed-col', { opacity: 0, y: 40, stagger: 0.15 }, '-=0.3');
-    });
-    // Phones: each line fills with ink as it crosses the screen, creed columns pop.
-    gsap.matchMedia().add(PHONE, () => {
-      ['.fill-1', '.fill-2'].forEach((s) => gsap.fromTo(s, { backgroundPosition: '100% 0' }, {
-        backgroundPosition: '0% 0', ease: 'none', scrollTrigger: { trigger: s, start: 'top 88%', end: 'top 40%', scrub: true },
-      }));
-      popIn(root.current!.querySelectorAll('.creed-col'), { rotate: -3 });
-    });
-  }, { scope: root });
-
-  return (
-    <section id="motto" ref={root} className="isolate relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[var(--coral)] px-5 py-28 md:px-10">
-      <Backdrop tone="sunset" />
-      <ChapterMark no="VII" name="The creed" className="self-center" />
-      <h2 className="f-serif font-black uppercase text-center leading-[0.86] text-[clamp(3.2rem,11.5vw,12rem)] mt-6">
-        <span className="fill-text fill-1 block" data-text="Ship now.">Ship now.</span>
-        <span className="fill-text fill-2 block" data-text="Refactor later.">Refactor later.</span>
-      </h2>
-      <div className="mx-auto mt-14 grid max-w-5xl gap-8 text-center md:grid-cols-3">
-        {[
-          ['The craft', 'Details nobody asked for — done anyway.'],
-          ['The method', 'Design it, build it, ship it, then make it better.'],
-          ['The promise', 'If it lives on a screen, it should feel good to touch.'],
-        ].map(([h, t]) => (
-          <div key={h} className="creed-col">
-            <div className="t-label mb-2">{h}</div>
-            <p className="f-serif italic text-xl leading-snug">{t}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 /* ───────── Ch.7 — Epilogue: contact ───────── */
 const EMPTY = { name: '', email: '', mobile: '', subject: '', message: '' };
@@ -76,7 +30,7 @@ export function Contact() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     // Honeypot: people never see the "website" field, bots fill it. Pretend success, send nothing.
-    if ((e.currentTarget as HTMLFormElement).website.value) { toast.success('Message sent — I’ll write back soon.'); setForm(EMPTY); return; }
+    if ((e.currentTarget as HTMLFormElement).website.value) { toast.success('Got it. I’ll write back soon.'); setForm(EMPTY); return; }
     setSending(true);
     try {
       await fetch(CONTACT_ENDPOINT, {
@@ -84,7 +38,7 @@ export function Contact() {
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(form).toString(),
       });
-      toast.success('Message sent — I’ll write back soon.');
+      toast.success('Got it. I’ll write back soon.');
       setForm(EMPTY);
     } catch {
       toast.error('Something went wrong. Please try again.');
@@ -102,25 +56,17 @@ export function Contact() {
   );
 
   return (
-    <section id="contact" className="isolate relative overflow-hidden bg-[var(--paper)] text-[var(--ink)]">
-      <Backdrop tone="night" />
+    <section id="contact" className="isolate relative overflow-hidden bg-[#0a0d17] text-[var(--ink)]">
       <div className="mx-auto grid max-w-7xl gap-16 px-5 pt-32 pb-20 md:grid-cols-[1.15fr_1fr] md:px-10 md:pt-44">
         <div>
-          <ChapterMark no="VIII" name="Epilogue" />
-          <motion.h2 className="f-serif font-black uppercase leading-[0.84] text-[clamp(3.4rem,9vw,9rem)] mt-4"
-            initial="hidden" whileInView="show" viewport={{ once: true, margin: '-10% 0px' }}>
-            {['Let’s build', 'something.'].map((l, li) => (
-              <span key={l} className="block overflow-hidden pb-[0.05em]">
-                <motion.span className={`block ${li ? 'italic font-light normal-case t-coral' : ''}`}
-                  variants={{ hidden: { y: '105%' }, show: { y: 0, transition: { duration: 1, delay: li * 0.12, ease: EASE } } }}>{l}</motion.span>
-              </span>
-            ))}
-          </motion.h2>
+          <ChapterMark km={6} name="SAY HI" />
+          <h2 className="f-serif mt-6 text-[clamp(3.4rem,8.5vw,8.5rem)] leading-[0.88]">Got something<br />to build?</h2>
+          <p className="f-hand mt-6 max-w-md text-xl leading-snug opacity-90">Tell me what it is, even if it's half an idea. I read every message myself.</p>
           <div className="mt-12 flex flex-wrap items-center gap-6">
-            <span className="inline-flex items-center gap-2 border border-[rgba(241,234,218,0.3)] px-3 py-2 t-label">
-              <span className="h-2 w-2 rounded-full bg-[var(--sun)] animate-pulse" /> Open to full-time roles, internships & freelance
+            <span className="inline-flex items-center gap-2 t-label text-[var(--sun)]">
+              Open to full-time roles, internships and freelance
             </span>
-            <span className="t-label opacity-70">Tirupati, IN — {time}</span>
+            <span className="t-label opacity-70">It's {time} in Tirupati</span>
           </div>
           <div className="mt-10 flex gap-4">
             {([[LINKS.github, GithubIcon, 'GitHub'], [LINKS.linkedin, LinkedinIcon, 'LinkedIn']] as const).map(([href, Icon, l]) => (
@@ -158,15 +104,11 @@ export function Contact() {
         </form>
       </div>
 
-      <footer className="border-t border-[rgba(241,234,218,0.15)] px-5 pb-16 pt-10 md:px-10">
-        <div className="f-serif font-black uppercase leading-none text-center whitespace-nowrap text-[clamp(2.2rem,9.6vw,12rem)] tracking-tight text-transparent [-webkit-text-stroke:1px_rgba(241,234,218,0.35)] select-none">
-          Sree Mohanesh
-        </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 t-label opacity-60">
-          <span>© {new Date().getFullYear()} Buduru Sree Mohanesh — made line by line</span>
-          <span className="flex gap-6">
-            <button className="link-u" onClick={() => goTo('title')}>Back to the beginning ↑</button>
-          </span>
+      <NightRoad />
+      <footer className="bg-[#0a0b10] px-5 pb-7 pt-6 md:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 t-label opacity-70">
+          <span>© {new Date().getFullYear()} Buduru Sree Mohanesh. Made in Tirupati.</span>
+          <button className="link-u" onClick={() => goTo('title')}>Ride back to the top</button>
         </div>
       </footer>
     </section>
