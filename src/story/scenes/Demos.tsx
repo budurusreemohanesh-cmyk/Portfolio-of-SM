@@ -530,7 +530,81 @@ function Stash() {
   );
 }
 
-const DEMOS: Record<string, () => ReactNode> = { pos: Counter, lumiere: Torch, bingo: Bingo, ascii: Ascii, stash: Stash };
+/* ───────── TechSpark: the hall fills up while you choose. Take a seat, pay before the hold runs out, get your pass ───────── */
+const FEST = [{ name: 'InnoHacks 2.0', kind: 'Hackathon', ink: '#FFCA28' }, { name: 'Code Crime Scene', kind: 'TechXplore', ink: '#10B981' }, { name: 'Idea Pitching', kind: 'Spotlight', ink: '#FF7A18' }];
+const SEATS = 20, HOLD = 900; // seats in a hall; seconds a seat is held, as on the real site
+const FILL = [7, 12, 2, 16, 9, 5, 18, 11, 0, 14, 6, 19, 3, 13, 8, 17, 1, 10, 15, 4]; // the order people sit down in
+const EARLY = [8, 5, 11];
+
+function Spark() {
+  const box = useRef<HTMLDivElement>(null);
+  const seen = useInView(box, { amount: 0.4 });
+  const [taken, setTaken] = useState(EARLY);
+  const [mine, setMine] = useState<number | null>(null);
+  const [left, setLeft] = useState(HOLD);
+  const [paid, setPaid] = useState(false);
+  const [note, setNote] = useState('');
+  const holding = mine !== null && !paid;
+
+  useEffect(() => { // everyone else, signing up
+    if (!seen || paid) return;
+    const t = setInterval(() => setTaken((now) => { const k = pick([0, 1, 2]), next = now.map((n, i) => (i === k ? Math.min(SEATS, n + 1) : n)); return next.every((n) => n === SEATS) && mine === null ? EARLY : next; }), 900);
+    return () => clearInterval(t);
+  }, [seen, paid, mine]);
+  useEffect(() => { // 15 minutes, in about ten seconds
+    if (!holding) return;
+    if (left <= 0) { const t = setTimeout(() => { setMine(null); setNote('Too slow. The seat went back'); }, 0); return () => clearTimeout(t); }
+    const t = setTimeout(() => setLeft((n) => Math.max(0, n - 9)), 100);
+    return () => clearTimeout(t);
+  }, [holding, left]);
+
+  const take = (i: number) => { if (taken[i] >= SEATS) return; setMine(i); setLeft(HOLD); setPaid(false); setNote(''); };
+  const again = () => { setMine(null); setPaid(false); setTaken(EARLY); setNote(''); };
+  const ev = FEST[mine ?? 0];
+  return (
+    <div ref={box} className="absolute inset-0 overflow-hidden bg-[#0b0a0b]">
+      {/* the stage lights */}
+      <svg viewBox="0 0 160 100" className="absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden><path d="M20,-4 L-20,104 H52Z" fill="#ff8f00" opacity="0.12" /><path d="M80,-4 L44,104 H116Z" fill="#ffb020" opacity="0.1" /><path d="M140,-4 L108,104 H180Z" fill="#ff2722" opacity="0.14" /></svg>
+      <Hud hint={mine === null && !note}>{paid ? 'You are in' : holding ? `Seat held ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : note || 'Pick an event before it fills'}</Hud>
+      {mine === null ? (
+        <div className="absolute inset-x-[3cqw] bottom-[4cqw] top-[13cqw] grid grid-cols-3 gap-[2.4cqw]">
+          {FEST.map((f, i) => { const free = SEATS - taken[i]; return (
+            <button key={f.name} type="button" data-cursor="none" onClick={() => take(i)} disabled={!free} aria-label={free ? `${f.name}, ${free} seats left. Take one` : `${f.name}, full`}
+              className="sv-btn flex flex-col border bg-[#161314] p-[2.2cqw] text-left disabled:opacity-45" style={{ borderColor: free ? f.ink : 'rgba(255,255,255,.2)' }}>
+              <span className="text-[clamp(8px,2.1cqw,12px)] font-semibold leading-none" style={{ color: f.ink }}>{f.kind}</span>
+              <span className="f-serif mt-[1.4cqw] text-[clamp(13px,4.3cqw,27px)] leading-[0.95]">{f.name}</span>
+              <svg viewBox="0 0 50 40" className="mt-auto w-full" aria-hidden>{FILL.map((order, s) => <Seat key={s} s={s} fill={order < taken[i] ? '#3a3436' : f.ink} />)}</svg>
+              <span className="mt-[1.6cqw] text-[clamp(9px,2.5cqw,14px)] font-semibold leading-none tabular-nums">{free ? `${free} left` : 'Full'}</span>
+            </button>
+          ); })}
+        </div>
+      ) : (
+        <>
+          {/* the pass: printed as soon as it is paid for */}
+          <motion.div key={mine} className="absolute left-[8cqw] top-[15cqw] flex h-[27cqw] w-[84cqw] bg-[#f1eada] text-[#12100e]" initial={{ y: 60, opacity: 0, rotate: 3 }} animate={{ y: 0, opacity: 1, rotate: paid ? -2 : 0 }} transition={{ type: 'spring', stiffness: 220, damping: 18 }}>
+            <span className="w-[3cqw] shrink-0" style={{ background: ev.ink }} />
+            <span className="flex min-w-0 flex-1 flex-col p-[3cqw]">
+              <span className="text-[clamp(8px,2.2cqw,13px)] font-semibold leading-none">TechSpark 2026 · {ev.kind}</span>
+              <span className="f-serif mt-[1.6cqw] text-[clamp(18px,6.6cqw,42px)] leading-[0.95]">{ev.name}</span>
+              <span className="mt-auto text-[clamp(8px,2.3cqw,13px)] font-semibold leading-none">SVCE Tirupati · Admit one</span>
+            </span>
+            <span className="relative w-[24cqw] shrink-0 border-l-2 border-dashed border-[#12100e]/40 p-[3.4cqw]">
+              <svg viewBox="0 0 28 28" className="h-full w-full" aria-hidden>{[...QR.slice(0, 49)].map((b, i) => b === '1' && <motion.rect key={i} x={(i % 7) * 4} y={Math.floor(i / 7) * 4} width="4.1" height="4.1" fill="#12100e" initial={false} animate={{ opacity: paid ? 1 : 0.1 }} transition={{ delay: paid ? i * 0.012 : 0, duration: 0.1 }} />)}</svg>
+            </span>
+            {paid && <motion.span aria-hidden className="f-serif absolute bottom-[1.5cqw] right-[20cqw] border-[0.6cqw] border-[#c4281f] px-[2cqw] py-[0.6cqw] text-[clamp(14px,5cqw,32px)] leading-none text-[#c4281f]" initial={{ scale: 2.6, opacity: 0, rotate: 4 }} animate={{ scale: 1, opacity: 1, rotate: -9 }} transition={{ delay: 0.6, duration: 0.22, ease: EASE }}>Paid</motion.span>}
+          </motion.div>
+          {!paid && <span className="absolute left-[8cqw] top-[43.6cqw] h-[1.2cqw] w-[84cqw] bg-white/15"><i className="block h-full origin-left" style={{ background: left < 240 ? RED : ev.ink, transform: `scaleX(${left / HOLD})` }} /></span>}
+          <button key={String(paid)} type="button" autoFocus data-cursor="none" onClick={paid ? again : () => setPaid(true)} className={`${KEY} absolute bottom-[4cqw] left-[8cqw] h-[10.5cqw] w-[84cqw]`}>{paid ? 'Pass sent to your inbox. Go again' : 'Pay now and keep the seat'}</button>
+        </>
+      )}
+    </div>
+  );
+}
+function Seat({ s, fill }: { s: number; fill: string }) {
+  return <path transform={`translate(${(s % 5) * 10 + 1} ${Math.floor(s / 5) * 10 + 1})`} d="M2.2,0 H5.8 Q7,0 7,1.2 V4.6 H1 V1.2 Q1,0 2.2,0Z M0,3.4 H0.6 V5.2 H7.4 V3.4 H8 V7 Q8,7.8 7.2,7.8 H0.8 Q0,7.8 0,7Z" fill={fill} style={{ transition: 'fill .3s' }} />;
+}
+
+const DEMOS: Record<string, () => ReactNode> = { techspark: Spark, pos: Counter, lumiere: Torch, bingo: Bingo, ascii: Ascii, stash: Stash };
 /** The playable miniature for a project, or its fallback (the screenshot) when there isn't one. */
 export function Demo({ id, fallback }: { id: string; fallback: ReactNode }) {
   const Toy = DEMOS[id];

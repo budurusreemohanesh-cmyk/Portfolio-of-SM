@@ -6,9 +6,10 @@ import lumiereImg from '@/assets/images/lumiere.webp';
 import asciiImg from '@/assets/images/ascii.webp';
 import stashImg from '@/assets/images/stash.webp';
 import bingoImg from '@/assets/images/bingo.webp';
+import techsparkImg from '@/assets/images/techspark.webp';
 
 /** Built-in screenshots are stored as `asset:<key>` so saved edits survive rebuilds (hashed file names change). */
-const ASSETS: Record<string, string> = { pos: posImg, lumiere: lumiereImg, ascii: asciiImg, stash: stashImg, bingo: bingoImg };
+const ASSETS: Record<string, string> = { pos: posImg, lumiere: lumiereImg, ascii: asciiImg, stash: stashImg, bingo: bingoImg, techspark: techsparkImg };
 export const imageSrc = (src: string) => (src.startsWith('asset:') ? ASSETS[src.slice(6)] ?? '' : src);
 
 /** His own photos. Drop files in src/assets/photos and they appear on the site, in name order.
@@ -103,8 +104,20 @@ export const RELICS: Relic[] = [
     github: 'https://github.com/gnanaofficial/Stash/tree/mohanesh',
   },
   {
-    id: 'pos',
+    id: 'techspark',
     no: 'III',
+    title: 'TechSpark 2026',
+    kind: 'React · FastAPI',
+    image: 'asset:techspark',
+    blurb: "The website for my college's tech fest. Pick an event, pay, and get a QR pass for the gate.",
+    problem: 'Signing up for a fest used to mean forms, spreadsheets and cash, and nobody could say how many seats were left.',
+    solution: 'Three of us built it for the Student Activity Council at SVCE Tirupati, and I was the frontend developer. A React site takes a student from picking an event to paying online. A FastAPI backend holds the seat for 15 minutes, so two people can never pay for the last one. The fest was on 15 and 16 October 2026.',
+    features: ['Live seat count on every event', 'Your seat is held while you pay', 'Sign in with a code sent by email', 'QR pass sent to your inbox', 'Admin dashboard for events, fees and sign-ups'],
+    stack: ['React', 'TypeScript', 'FastAPI', 'Firebase', 'Tailwind', 'GSAP', 'Python', 'Razorpay'],
+  },
+  {
+    id: 'pos',
+    no: 'IV',
     title: 'Event POS',
     kind: 'React · TypeScript',
     image: 'asset:pos',
@@ -117,7 +130,7 @@ export const RELICS: Relic[] = [
   },
   {
     id: 'lumiere',
-    no: 'IV',
+    no: 'V',
     title: 'Lumiere',
     kind: 'Flutter · Riverpod',
     image: 'asset:lumiere',
@@ -129,7 +142,7 @@ export const RELICS: Relic[] = [
   },
   {
     id: 'bingo',
-    no: 'V',
+    no: 'VI',
     title: 'Multiplayer Bingo',
     kind: 'JavaScript · Socket.IO',
     image: 'asset:bingo',

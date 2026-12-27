@@ -5,6 +5,7 @@ import asciiImg from '../assets/images/ascii.webp';
 import lumiereImg from '../assets/images/lumiere.png';
 import bingoImg from '../assets/images/bingo.png';
 import posImg from '../assets/images/pos.png';
+import techsparkImg from '../assets/images/techspark.webp';
 
 const filters = ["All", "Frontend", "Flutter", "Full Stack"];
 
@@ -46,6 +47,16 @@ const projects = [
     meshClass: "bg-[#F59E0B]",
     image: asciiImg,
     githubLink: "https://github.com/budurusreemohanesh-cmyk/ASCII-Art-Generator",
+    liveLink: "#"
+  },
+  {
+    title: "TechSpark 2026",
+    category: "Frontend",
+    tags: ["React", "FastAPI", "Firebase"],
+    tagColor: "bg-neo-secondary",
+    meshClass: "bg-[#FFB020]",
+    image: techsparkImg,
+    githubLink: "#",
     liveLink: "#"
   },
   {
