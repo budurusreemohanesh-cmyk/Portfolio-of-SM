@@ -95,17 +95,10 @@ html:has(.story) { scrollbar-width: none; }
 
 .hobby-art { filter: url(#rough); }
 
-/* hobby toys: small idle loops, off for reduced motion */
+/* small idle loop, off for reduced motion */
 @media (prefers-reduced-motion: no-preference) {
-  .hob-sway, .hob-pulse { transform-box: fill-box; transform-origin: 50% 100%; animation: hob-sway 3.6s ease-in-out infinite alternate; }
-  .hob-late { animation-delay: -1.8s; }
-  .hob-pulse { transform-origin: center; animation: hob-pulse 1.1s ease-in-out infinite alternate; }
-  .hob-road { animation: hob-road 1.1s linear infinite; }
   .hob-bob { animation: hob-bob 1.3s ease-in-out infinite alternate; }
 }
-@keyframes hob-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
-@keyframes hob-pulse { to { transform: scale(1.12); } }
-@keyframes hob-road { to { stroke-dashoffset: -11; } }
 @keyframes hob-bob { to { transform: translateY(-5px); } }
 
 /* heading letters that jump under the pointer */
@@ -176,6 +169,23 @@ html:has(.story) { scrollbar-width: none; }
 /* moths in the headlight */
 .moth { animation: moth 4.2s ease-in-out infinite; }
 @keyframes moth { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(22px, -16px); } 45% { transform: translate(-10px, -30px); } 70% { transform: translate(18px, 12px); } }
+/* the riding picture: --u is one unit of its drawing. A phone sees half the road, a desktop all of it. */
+.ride-card { container-type: inline-size; aspect-ratio: 4 / 5; }
+.ride-card > * { --u: calc(100cqw / 240); }
+@media (min-width: 768px) { .ride-card { aspect-ratio: 480 / 232; } .ride-card > * { --u: calc(100cqw / 480); } }
+.rain { position: absolute; inset: -40% -10% 0; pointer-events: none; opacity: 0.34; animation: rain 0.7s linear infinite;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='260' stroke='%23c4d4d2' stroke-width='1.2' stroke-linecap='round'><path d='M30,20l-7,34M92,96l-6,28M150,10l-8,40M196,130l-6,30M64,180l-7,36M126,210l-5,26M12,120l-5,24M176,60l-4,20'/></svg>") 0 0 / 220px 260px; }
+@keyframes rain { to { transform: translate(-54px, 260px); } }
+
+/* the parked bike: lamp catching, engine ticking over, exhaust in the cold air */
+.nr-start { animation: nr-start 0.9s steps(1); }
+@keyframes nr-start { 0% { opacity: 0; } 14% { opacity: 1; } 24% { opacity: 0; } 46% { opacity: 0.8; } 54% { opacity: 0.1; } 68% { opacity: 1; } }
+.nr-idle { animation: nr-idle 0.13s linear infinite alternate; }
+@keyframes nr-idle { from { transform: translate(0, 0); } to { transform: translate(0.5px, -1.1px); } }
+.nr-glint { animation: nr-glint 5.5s ease-in-out infinite; }
+@keyframes nr-glint { 0%, 55% { transform: translateX(0); } 85%, 100% { transform: translateX(330px); } }
+.nr-puff { opacity: 0; transform-box: fill-box; transform-origin: center; animation: nr-puff 2.4s ease-out infinite; }
+@keyframes nr-puff { 0% { opacity: 0; transform: scale(0.2); } 12% { opacity: 0.32; } 100% { opacity: 0; transform: translate(-120px, -46px) scale(2.1); } }
 /* no box around a drawing after a mouse click; keyboard focus still shows */
 .story svg [role='button']:focus:not(:focus-visible) { outline: none; }
 

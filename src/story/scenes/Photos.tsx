@@ -1,14 +1,8 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { scroller } from '../content';
+import { ROLL, scroller } from '../content';
 
-/* ───────── His own photos, as prints on a table. Drop files in src/assets/photos and they appear here, in name order.
-   The file name is the caption ("1-tea hills, last light.webp" reads "Tea hills, last light"). No photos, no section. ───────── */
-const FILES = import.meta.glob<string>('../../assets/photos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, import: 'default' });
-const ROLL = Object.entries(FILES).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })).map(([path, src]) => {
-  const words = path.split('/').pop()!.replace(/\.\w+$/, '').replace(/^\d+[-_ ]+/, '').replace(/[-_]+/g, ' ').trim();
-  return { src, caption: words.charAt(0).toUpperCase() + words.slice(1) };
-});
+/* ───────── His own photos, as prints on a table ───────── */
 /** How each print lies: tilt, and how far it has slid down the table. */
 const LIE = [{ tilt: -3, slid: 0 }, { tilt: 2.4, slid: 56 }, { tilt: -1.8, slid: 14 }];
 

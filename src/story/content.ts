@@ -11,6 +11,14 @@ import bingoImg from '@/assets/images/bingo.webp';
 const ASSETS: Record<string, string> = { pos: posImg, lumiere: lumiereImg, ascii: asciiImg, stash: stashImg, bingo: bingoImg };
 export const imageSrc = (src: string) => (src.startsWith('asset:') ? ASSETS[src.slice(6)] ?? '' : src);
 
+/** His own photos. Drop files in src/assets/photos and they appear on the site, in name order.
+    The file name is the caption ("1-tea hills, last light.webp" reads "Tea hills, last light"). No photos, no prints. */
+const FILES = import.meta.glob<string>('../assets/photos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', { eager: true, import: 'default' });
+export const ROLL = Object.entries(FILES).sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true })).map(([path, src]) => {
+  const words = path.split('/').pop()!.replace(/\.\w+$/, '').replace(/^\d+[-_ ]+/, '').replace(/[-_]+/g, ' ').trim();
+  return { src, caption: words.charAt(0).toUpperCase() + words.slice(1) };
+});
+
 /** Shared smooth-scroll instance (set by StoryApp). */
 export const scroller: { lenis: Lenis | null } = { lenis: null };
 

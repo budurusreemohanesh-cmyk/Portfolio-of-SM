@@ -124,6 +124,14 @@ export function Hills({ ink, layer }: { ink: HillInks; layer: 'far' | 'mid' }) {
   </g>;
 }
 
+/** A coconut palm, standing on x, y. */
+export function Palm({ x, y, s, lean, ink = '#0a0b10' }: { x: number; y: number; s: number; lean: number; ink?: string }) {
+  return <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={ink} strokeLinecap="round">
+    <path d={`M0,0 Q${lean * 0.2},-60 ${lean},-112`} strokeWidth="6" />
+    {[-168, -142, -112, -70, -40, -12, 14].map((a, i) => { const t = (a * Math.PI) / 180, l = 44 + (i % 3) * 6, ex = lean + Math.cos(t) * l, ey = -112 + Math.sin(t) * l * 0.6 + 20; return <g key={a}><path d={`M${lean},-112 Q${lean + Math.cos(t) * l * 0.6},${-126 + Math.sin(t) * l * 0.7} ${ex},${ey}`} strokeWidth="4" />{[0.45, 0.65, 0.85].map((k) => <path key={k} d={`M${lean + (ex - lean) * k},${-118 + (ey + 112) * k * 0.7} l${Math.cos(t) * 5},14`} strokeWidth="3.4" />)}</g>; })}
+  </g>;
+}
+
 /** An Indian kilometre stone: yellow cap for a national highway, black lettering, chipped edges. */
 export function Stone({ km, name, className }: { km: number | string; name: string; className?: string }) {
   return (
